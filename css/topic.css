@@ -67,16 +67,20 @@
 /* ---------- Timeline Editorial Shell (L1) ---------- */
 .article-shell {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1180px;
   margin-inline: auto;
   padding: clamp(20px, 3.4vw, 38px) var(--page-pad) 96px;
 }
 
-.article-hero,
+.article-hero {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
 .endnotes,
 .topic-pager,
 .sources-footer--topic {
-  max-width: 760px;
+  max-width: 780px;
   margin-inline: auto;
 }
 
@@ -924,7 +928,9 @@
 }
 
 .spine-opp-col {
-  position: relative;
+  position: sticky;
+  top: 88px;
+  align-self: start;
   min-width: 0;
   padding-top: 22px;
 }
@@ -992,7 +998,7 @@
 }
 
 .spine-media {
-  opacity: 0.28;
+  opacity: 0.34;
   transform: translateY(14px);
   transition: opacity 520ms var(--ease-editorial), transform 520ms var(--ease-editorial);
 }
@@ -1007,8 +1013,25 @@
   margin-block: 0;
 }
 
+.spine-media .article-figure__frame {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+  transition: border-color 320ms var(--ease-ui), box-shadow 320ms var(--ease-ui);
+}
+
+.spine-step.is-reached .spine-media .article-figure__frame {
+  border-color: var(--border-bronze);
+}
+
+.spine-media .figure-grid--2,
 .spine-media .figure-grid--3 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.spine-media .figure-grid .article-figure__frame {
+  aspect-ratio: 16 / 10;
 }
 
 .spine-emblem {
@@ -1077,9 +1100,15 @@
 
   .spine-step--left .spine-opp-col,
   .spine-step--right .spine-opp-col {
+    position: static;
     grid-column: 2;
     grid-row: 2;
-    padding-top: 4px;
+    padding-top: 6px;
+  }
+
+  .spine-media .article-figure__frame,
+  .spine-media .figure-grid .article-figure__frame {
+    aspect-ratio: 16 / 10;
   }
 
   .spine-branch {
@@ -1093,4 +1122,37 @@
   .spine-media .figure-grid--3 {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- Luxury Editorial Keyword Highlights ---------- */
+.kw {
+  background: linear-gradient(
+    180deg,
+    transparent 56%,
+    rgba(207, 167, 110, 0.22) 56%,
+    rgba(207, 167, 110, 0.22) 96%,
+    transparent 96%
+  );
+  color: #EED09D;
+  font-weight: 500;
+  padding: 0 3px;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.kw--crimson {
+  background: linear-gradient(
+    180deg,
+    transparent 56%,
+    rgba(200, 90, 74, 0.28) 56%,
+    rgba(200, 90, 74, 0.28) 96%,
+    transparent 96%
+  );
+  color: #F4C4BC;
+  font-weight: 500;
+  padding: 0 3px;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }

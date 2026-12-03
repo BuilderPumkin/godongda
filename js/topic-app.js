@@ -450,16 +450,46 @@
       branch.setAttribute('aria-hidden', 'true');
       card.appendChild(branch);
 
-      // Chuyển ảnh/lưới ảnh sang cột đối diện để tạo thế đối xứng qua trục cong
+      // Chuyển ảnh/lưới ảnh sang cột đối diện; nếu chặng chưa có ảnh, tự lấy ảnh từ stepMedia
       const oppCol = document.createElement('div');
       oppCol.className = 'spine-opp-col';
       const mediaBlocks = Array.from(sec.querySelectorAll(':scope > .figure-grid, :scope > .article-figure'));
+      const topicId = document.body.dataset.topicId || '';
+      const stepMediaCfg = global.HERITAGE_MEDIA_CONFIG &&
+        global.HERITAGE_MEDIA_CONFIG.stepMedia &&
+        global.HERITAGE_MEDIA_CONFIG.stepMedia[topicId];
+      const fallbackStepImg = stepMediaCfg && stepMediaCfg['step-' + (idx + 1)];
+
       if (mediaBlocks.length) {
         const mediaWrap = document.createElement('div');
         mediaWrap.className = 'spine-media';
         mediaBlocks.forEach(function (mb) {
           mediaWrap.appendChild(mb);
         });
+        oppCol.appendChild(mediaWrap);
+      } else if (fallbackStepImg && fallbackStepImg.url) {
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'spine-media';
+        const fig = document.createElement('figure');
+        fig.className = 'article-figure';
+        fig.setAttribute('data-lightbox', '');
+        const frame = document.createElement('div');
+        frame.className = 'article-figure__frame';
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.src = fallbackStepImg.url;
+        img.alt = fallbackStepImg.alt || '';
+        img.addEventListener('error', function onStepErr() {
+          img.removeEventListener('error', onStepErr);
+          img.src = createFallbackSvgDataUri(fallbackStepImg.caption || img.alt);
+        });
+        const cap = document.createElement('figcaption');
+        cap.textContent = fallbackStepImg.caption || '';
+        frame.appendChild(img);
+        fig.append(frame, cap);
+        mediaWrap.appendChild(fig);
         oppCol.appendChild(mediaWrap);
       } else {
         const emblem = document.createElement('div');

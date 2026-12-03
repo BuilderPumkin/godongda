@@ -161,6 +161,58 @@
         alt: 'Không gian kiến trúc gỗ truyền thống và khuôn viên xanh Công viên Văn hóa Đống Đa',
         caption: 'Di sản kiến trúc và cảnh quan văn hóa được gìn giữ giữa lòng đô thị phường Đống Đa'
       }
+    },
+
+    // Ảnh tự động lấp đầy các chặng Timeline chưa có ảnh riêng
+    stepMedia: {
+      'chien-thuat-1789': {
+        'step-1': {
+          url: 'https://godongda.vn/data/uploads/2024/05/go3-1-768x437.jpg',
+          alt: 'Quảng trường tượng đài Quang Trung và dải phù điêu tái hiện hành quân thần tốc',
+          caption: 'Quần thể quảng trường ghi dấu cuộc hành quân thần tốc từ Phú Xuân ra Bắc Hà'
+        },
+        'step-2': {
+          url: 'https://godongda.vn/data/uploads/2024/05/go5.jpg',
+          alt: 'Không gian Gò Đống Đa – khu vực phòng tuyến Tây Nam Thăng Long năm 1789',
+          caption: 'Khu vực Gò Đống Đa – vị trí trọng yếu trên sườn Tây Nam kinh thành Thăng Long'
+        }
+      },
+      'kien-truc-hien-vat': {
+        'step-1': {
+          url: 'https://godongda.vn/data/uploads/2024/05/go5.jpg',
+          alt: 'Toàn cảnh Di tích Quốc gia Đặc biệt Gò Đống Đa tại phường Đống Đa, Hà Nội',
+          caption: 'Toàn cảnh Di tích Quốc gia Đặc biệt Gò Đống Đa tại phường Đống Đa, thành phố Hà Nội'
+        },
+        'step-2': {
+          url: 'https://statics.vinpearl.com/go-dong-da-0_1675093628.jpg',
+          alt: 'Gò Đống Đa với cây đa cổ thụ tỏa bóng mát giữa lòng Hà Nội',
+          caption: 'Gò đất tự nhiên và tán đa cổ thụ – dấu ấn địa danh xứ Đống Đa trong sử sách'
+        }
+      },
+      'van-hoc-su-lieu': {
+        'step-1': {
+          url: 'https://godongda.vn/data/uploads/2024/05/a4-1536x1026.jpg',
+          alt: 'Bức phù điêu đá xanh dài 47m tái hiện chiến công mùa xuân Kỷ Dậu',
+          caption: 'Cuốn sử bằng đá tái hiện toàn cảnh chiến dịch ghi trong Hoàng Lê nhất thống chí'
+        },
+        'step-2': {
+          url: 'https://godongda.vn/data/uploads/2024/05/tuongdai2.jpg',
+          alt: 'Tượng đài Hoàng đế Quang Trung – Nguyễn Huệ, vị vua trọng dụng hiền tài và chấn hưng học chế',
+          caption: 'Hoàng đế Quang Trung – bậc quân vương ban hành Chiếu cầu hiền và Chiếu lập học'
+        }
+      },
+      'le-hoi-bao-ton': {
+        'step-1': {
+          url: 'https://godongda.vn/data/uploads/2024/05/nghimon1.jpg',
+          alt: 'Nghi Môn tứ trụ phía phố Tây Sơn đón đám rước Thần từ đình Khương Thượng',
+          caption: 'Nghi Môn tứ trụ – nơi đón đoàn rước kiệu Long Đình và Rồng lửa sáng mùng 5 Tết'
+        },
+        'step-3': {
+          url: 'https://godongda.vn/data/uploads/2024/05/1-5.jpg',
+          alt: 'Không gian Nhà trưng bày phục vụ giáo dục di sản học đường và tham quan số hóa',
+          caption: 'Không gian trưng bày trực quan phục vụ học sinh và du khách tìm hiểu lịch sử'
+        }
+      }
     }
   };
 })(window);
