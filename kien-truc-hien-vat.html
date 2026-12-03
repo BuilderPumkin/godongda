@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiến trúc Quần thể, Hiện vật &amp; Di tích Vệ tinh — Gò Đống Đa</title>
+  <meta name="description" content="Khảo cứu hồ sơ Di tích Quốc gia Đặc biệt Gò Đống Đa tại phường Đống Đa, nguồn gốc xứ Đống Đa, các hạng mục kiến trúc tưởng niệm và mạng lưới di tích vệ tinh.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/topic.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="./js/qrcode.min.js"></script>
+  <script defer src="./js/media-config.js"></script>
+  <script defer src="./js/qr-render.js"></script>
+  <script defer src="./js/motion.js"></script>
+  <script defer src="./js/topic-app.js"></script>
+  <script defer src="./js/sources-footer.js"></script>
+  <script defer src="./js/audio-narration.js"></script>
+</head>
+<body data-topic-id="kien-truc-hien-vat">
+  <a class="skip-link" href="#noi-dung">Chuyển tới nội dung chính</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <header class="topic-header">
+    <div class="container topic-header__inner">
+      <a class="brand" href="./index.html" aria-label="Trang chủ Di tích Gò Đống Đa">
+        <span class="brand__seal" aria-hidden="true">
+          <svg class="brand__logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5c0-1.6.9-2.8 2.2-3.2"/>
+            <path d="M12 6.5c-4.4 0-7.5 2.7-7.5 6.8 0 4.1 3.1 6.7 7.5 6.7s7.5-2.6 7.5-6.7c0-4.1-3.1-6.8-7.5-6.8Z"/>
+            <path d="M12 6.5c-2.1 0-3.6 2.7-3.6 6.8 0 4.1 1.5 6.7 3.6 6.7s3.6-2.6 3.6-6.7c0-4.1-1.5-6.8-3.6-6.8Z"/>
+            <path d="M12 6.5v13.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Gò Đống Đa</span>
+          <span class="brand__sub">Di tích Quốc gia Đặc biệt</span>
+        </span>
+      </a>
+
+      <nav class="topic-nav" aria-label="Chuyển chuyên đề">
+        <a class="topic-nav__link" href="./chien-thuat-1789.html">
+          <span class="topic-nav__num">01</span>
+          <span class="topic-nav__label">Chiến thuật 1789</span>
+        </a>
+        <a class="topic-nav__link is-active" href="./kien-truc-hien-vat.html" aria-current="page">
+          <span class="topic-nav__num">02</span>
+          <span class="topic-nav__label">Kiến trúc</span>
+        </a>
+        <a class="topic-nav__link" href="./van-hoc-su-lieu.html">
+          <span class="topic-nav__num">03</span>
+          <span class="topic-nav__label">Văn học</span>
+        </a>
+        <a class="topic-nav__link" href="./le-hoi-bao-ton.html">
+          <span class="topic-nav__num">04</span>
+          <span class="topic-nav__label">Lễ hội</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="noi-dung" class="article-shell">
+    <article data-narration-root>
+      <header class="article-hero">
+        <p class="article-hero__kicker">
+          <span class="article-hero__dot" aria-hidden="true"></span>
+          <span>Chuyên đề 02 · Không gian &amp; Di tích</span>
+        </p>
+        <h1 class="article-hero__title">Kiến trúc Quần thể, Hiện vật &amp; Mạng lưới Di tích Vệ tinh</h1>
+        <p class="article-hero__lead">
+          Quần thể Di tích Quốc gia Đặc biệt Gò Đống Đa tọa lạc tại số 4 phố Đặng Tiến Đông, phường Đống Đa, thành phố Hà Nội — nơi hội tụ công trình tưởng niệm hiện đại cùng hệ thống di tích cổ xung quanh chiến trường năm 1789.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">22.120,8 m²</span>
+            <span class="kpi-card__label">Tổng diện tích quy hoạch khu di tích</span>
+          </div>
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">14,65 m · 200 tấn</span>
+            <span class="kpi-card__label">Tượng đài Quang Trung ốp đá hoa cương</span>
+          </div>
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">QĐ 1820/QĐ-TTg</span>
+            <span class="kpi-card__label">Xếp hạng Di tích Quốc gia Đặc biệt (24/12/2018)</span>
+          </div>
+        </div>
+
+        <figure class="article-figure article-figure--lead" data-img-slot="t2-lead" data-lightbox>
+          <div class="article-figure__frame">
+            <img src="" alt="" referrerpolicy="no-referrer">
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </header>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">01</span>Hồ sơ xếp hạng &amp; Địa giới phường Đống Đa hiện hành</h2>
+        <p>
+          Di tích lịch sử Gò Đống Đa được Thủ tướng Chính phủ xếp hạng là Di tích Quốc gia Đặc biệt theo Quyết định số 1820/QĐ-TTg ngày 24/12/2018; lễ đón bằng công nhận tổ chức trọng thể vào dịp kỷ niệm 230 năm chiến thắng Ngọc Hồi – Đống Đa (2019). Trước đó, cụm Đền Trung Liệt – Gò Đống Đa đã được thành phố Hà Nội xếp hạng Di tích Lịch sử – Văn hóa đợt đầu tiên vào tháng 4/1962. Trong thư tịch cổ, vùng đất này nguyên thuộc làng Khương Thượng, huyện Quảng Đức, phủ Thuận Thiên<a id="ref-1" class="en-ref" href="#note-1" aria-label="Chú giải 1">1</a>, nằm ở phía ngoài kinh thành Thăng Long, tiếp giáp hai trại Thịnh Quang và Nam Đồng.
+        </p>
+        <p>
+          Theo Nghị quyết số 1656/NQ-UBTVQH15 ngày 16/6/2025 của Ủy ban Thường vụ Quốc hội về sắp xếp đơn vị hành chính và thực hiện mô hình chính quyền địa phương hai cấp, kể từ ngày 01/7/2025, Khu di tích Gò Đống Đa (Công viên Văn hóa Đống Đa, số 4 phố Đặng Tiến Đông) chính thức thuộc <strong>phường Đống Đa, thành phố Hà Nội</strong>. Phường Đống Đa mới (mã đơn vị 00235, diện tích 2,07&nbsp;km², dân số 81.358 người) được hợp thành từ phường Thịnh Quang cùng một phần năm phường Quang Trung, Láng Hạ, Nam Đồng, Ô Chợ Dừa và Trung Liệt.
+        </p>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">02</span>Hai góc nhìn về nguồn gốc "Xứ Đống Đa"</h2>
+        <p>
+          Theo hồ sơ truyền thống và ký ức dân gian, sau đại thắng mùa xuân năm Kỷ Dậu (1789), quân dân ta thu gom xác quân Thanh từ Khương Thượng, Thịnh Quang đến Nam Đồng chôn thành 12&nbsp;gò lớn — được thi sĩ Ngô Ngọc Du nhắc tới qua cụm từ <em>Thập nhị kình nghê quán</em><a id="ref-2" class="en-ref" href="#note-2" aria-label="Chú giải 2">2</a> — lâu ngày cây đa mọc um tùm nên gọi là Gò Đống Đa. Đến thời Thiệu Trị (1840–1847), Tổng đốc Hà Nội Đặng Văn Hòa cho quy tập lập 12&nbsp;gò mộ trên 12&nbsp;mẫu công điền; năm Tự Đức thứ 4 (1851), Kinh lược Nguyễn Đăng Giai cho đắp thêm gò thứ 13 cạnh Loa Sơn. Qua quá trình mở rộng đô thị cuối thế kỷ XIX, phần lớn các gò cũ bị san bằng, chỉ giữ lại gò thứ 13 (Gò Đống Đa ngày nay) và Gò Đống Thiêng trong khu Thái Hà ấp.
+        </p>
+        <p>
+          Ở chiều hướng khảo cứu địa danh học, GS.&nbsp;Trần Quốc Vượng dẫn sách <em>Kiến văn tiểu lục</em> (1777) của Lê Quý Đôn chỉ ra tên gọi "xứ Đống Đa" đã xuất hiện từ năm Bảo Thái thứ 5 (1724) khi chúa Trịnh mở trường thi Bác Cử<a id="ref-3" class="en-ref" href="#note-3" aria-label="Chú giải 3">3</a> tại đây. Văn bia <em>Càn An tự bi ký</em> năm 1621 và 1697 tại chùa Nam Đồng, bia đình Đông Các (1692) cùng bản đồ <em>Thiên Nam lộ đồ</em> (1770) cũng ghi nhận vùng phía Nam có ngọn "Thổ sơn" cùng các gò tự nhiên như Gò Điện Thí, Núi Cắm Cờ, Loa Sơn. Tổng hòa hai nguồn tư liệu, GS.&nbsp;Lê Văn Lan nhận định Gò Đống Đa vốn là gò thiên tạo nhưng thực sự có hài cốt chiến trận chôn bên dưới.
+        </p>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">03</span>Bốn hạng mục trọng điểm trong quần thể</h2>
+        <p>
+          Quần thể Công viên Văn hóa Đống Đa có ba cổng tại phố Tây Sơn, số 2 và số 4 Đặng Tiến Đông, với tổng diện tích quy hoạch hơn 22.120,8&nbsp;m², chia thành hai phân khu liên thông gồm bốn công trình trọng điểm tôn vinh chiến công bảo vệ Văn minh Đại Việt và truyền thống lịch sử địa phương:
+        </p>
+
+        <div class="heritage-cards">
+          <div class="heritage-item spot">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Khu vực Gò Đống Đa &amp; Tam Quan Trung Liệt Miếu</h3>
+              <span class="heritage-item__meta">~6.275 m²</span>
+            </div>
+            <p>Ngay chân gò là cổng tam quan khắc ba chữ Hán <em>Trung Liệt Miếu</em><a id="ref-4" class="en-ref" href="#note-4" aria-label="Chú giải 4">4</a> cùng đôi câu đối ca ngợi tiết tháo trung liệt. Lối bậc đá kiểu chữ "chi"<a id="ref-5" class="en-ref" href="#note-5" aria-label="Chú giải 5">5</a> dẫn qua tán xà cừ cổ thụ lên đỉnh gò — nơi còn dấu tích nền móng gạch cũ của miếu và tấm bia đá nặng 8&nbsp;tấn dựng năm 1989–1990 khắc lời hịch ra quân của vua Quang Trung.</p>
+          </div>
+
+          <div class="heritage-item spot">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Tượng đài Quang Trung &amp; Hai bức Phù điêu đá</h3>
+              <span class="heritage-item__meta">Khánh thành 1989</span>
+            </div>
+            <p>Đặt trên khuôn viên rộng khoảng 15.000&nbsp;m². Tượng đài Hoàng đế Quang Trung cao 14,65&nbsp;m, nặng 200&nbsp;tấn, đúc bê tông cốt thép, ốp đá hoa cương và phun vảy đồng. Phía sau là hai bức phù điêu đá trắng chạm nổi diễn biến trận đánh 1789 (bức bên phải dài 30&nbsp;m, cao 4,5&nbsp;m; bức bên trái dài 17&nbsp;m), mặt sau ốp đá hoa cương khắc lời hịch, sơ đồ chiến dịch và ngọc tỷ <em>Sắc mệnh chi bảo</em><a id="ref-6" class="en-ref" href="#note-6" aria-label="Chú giải 6">6</a>.</p>
+          </div>
+
+          <div class="heritage-item spot">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Đền thờ Hoàng đế Quang Trung</h3>
+              <span class="heritage-item__meta">Khởi dựng từ 2010</span>
+            </div>
+            <p>Nằm trên bậc cao nhất phía sau tượng đài, mặt tiền hướng ra Nghi môn và Gò Đống Đa. Đền xây theo kiểu chữ "Nhị"<a id="ref-7" class="en-ref" href="#note-7" aria-label="Chú giải 7">7</a> gồm Đại bái và Hậu cung song song qua khoảng sân lọng nhỏ; bờ nóc để trơn, hai đầu trang trí kìm lá cách điệu đuôi xoắn, bên trong bài trí ban thờ Hoàng đế Quang Trung, Bắc cung Hoàng hậu Lê Ngọc Hân cùng thân phụ, thân mẫu của Ngài.</p>
+          </div>
+
+          <div class="heritage-item spot">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Nhà trưng bày Quang Trung &amp; Chiến thắng Ngọc Hồi</h3>
+              <span class="heritage-item__meta">Không gian bảo tàng</span>
+            </div>
+            <p>Trước cửa đặt hai mô hình súng thần công; bên trong lưu giữ các hiện vật lịch sử, đồ tế khí, tài liệu mỹ thuật và mô hình phục dựng gồm kiệu rước vua Quang Trung, sa bàn trận Ngọc Hồi – Đống Đa, bộ bát xà mâu, mô hình thuyền Đại Hiệu<a id="ref-8" class="en-ref" href="#note-8" aria-label="Chú giải 8">8</a>, bia lăng mộ ông Hồ Phi Khang, tượng thạch cao cùng tranh sơn dầu của họa sĩ Văn Thơ và tư liệu ảnh lễ hội từ năm 1946.</p>
+          </div>
+        </div>
+
+        <div class="figure-grid figure-grid--3">
+          <figure class="article-figure" data-img-slot="t2-statue" data-lightbox>
+            <div class="article-figure__frame article-figure__frame--4x3">
+              <img src="" alt="" referrerpolicy="no-referrer">
+            </div>
+            <figcaption></figcaption>
+          </figure>
+          <figure class="article-figure" data-img-slot="t2-relief" data-lightbox>
+            <div class="article-figure__frame article-figure__frame--4x3">
+              <img src="" alt="" referrerpolicy="no-referrer">
+            </div>
+            <figcaption></figcaption>
+          </figure>
+          <figure class="article-figure" data-img-slot="t2-temple" data-lightbox>
+            <div class="article-figure__frame article-figure__frame--4x3">
+              <img src="" alt="" referrerpolicy="no-referrer">
+            </div>
+            <figcaption></figcaption>
+          </figure>
+        </div>
+
+        <figure class="article-figure" data-img-slot="t2-exhibition" data-lightbox>
+          <div class="article-figure__frame">
+            <img src="" alt="" referrerpolicy="no-referrer">
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">04</span>Mạng lưới di tích vệ tinh quanh chiến trường 1789</h2>
+        <p>
+          Bao quanh Gò Đống Đa là cụm di tích tôn giáo – tín ngưỡng lưu giữ trực tiếp ký ức chiến trận và những văn bia gốc cổ xưa nhất của vùng đất này, nối liền từ cửa ngõ phía Nam Hà Hồi – Ngọc Hồi vào tới kinh thành Thăng Long:
+        </p>
+
+        <div class="heritage-cards">
+          <div class="heritage-item">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Chùa Đồng Quang (Đồng Quang tự)</h3>
+              <span class="heritage-item__meta">Số 15, ngõ 119 phố Tây Sơn</span>
+            </div>
+            <p>Tọa lạc trên nền trường thi Bác Cử và chiến trường Đống Đa xưa. Bia đá năm Tự Đức 9 (1856) và 13 (1859) ghi chép việc thu thập hài cốt vùng Nam Đồng – Thịnh Quang chôn vào phía tây chùa (gò Trung Liệt) và lập tự đàn lộ thiên cầu siêu.</p>
+          </div>
+
+          <div class="heritage-item">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Chùa Bộc (Thiên Phúc tự)</h3>
+              <span class="heritage-item__meta">Phố Chùa Bộc</span>
+            </div>
+            <p>Bị thiêu trụi trong trận 1789 và được trùng tu năm 1792 làm nơi cầu siêu cho vong hồn quân Thanh. Trước chùa có Hồ Tắm Tượng (nơi voi chiến Tây Sơn tắm sau trận); sau lưng chùa là di tích Loa Sơn và Thanh miếu.</p>
+          </div>
+
+          <div class="heritage-item">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Chùa Nam Đồng (Càn An tự) &amp; Chùa Kim Sơn</h3>
+              <span class="heritage-item__meta">Khu Tây Sơn – Hồ Đắc Di</span>
+            </div>
+            <p>Chùa Nam Đồng còn giữ hai tấm bia đá cổ năm 1621 và 1697 (chứng tích sớm về xứ Đống Đa) cùng quả chuông đồng đúc năm 1812. Chùa Kim Sơn xưa là nghĩa địa quy tụ an táng và cầu siêu cho binh sĩ tử trận.</p>
+          </div>
+
+          <div class="heritage-item">
+            <div class="heritage-item__head">
+              <h3 class="heritage-item__title">Đình Khương Thượng</h3>
+              <span class="heritage-item__meta">Làng Khương Thượng xưa</span>
+            </div>
+            <p>Điểm xuất phát của lễ tế Thần, đám rước kiệu Long Đình và màn rước Rồng lửa tiến về Gò Đống Đa vào sáng mùng&nbsp;5 Tết hằng năm.</p>
+          </div>
+        </div>
+
+        <div class="figure-grid figure-grid--2">
+          <figure class="article-figure" data-img-slot="t2-mound" data-lightbox>
+            <div class="article-figure__frame article-figure__frame--4x3">
+              <img src="" alt="" referrerpolicy="no-referrer">
+            </div>
+            <figcaption></figcaption>
+          </figure>
+          <figure class="article-figure" data-img-slot="t2-gate" data-lightbox>
+            <div class="article-figure__frame article-figure__frame--4x3">
+              <img src="" alt="" referrerpolicy="no-referrer">
+            </div>
+            <figcaption></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <aside class="endnotes" aria-labelledby="endnotes-heading">
+        <h2 id="endnotes-heading" class="endnotes__title">Chú giải thuật ngữ &amp; địa danh</h2>
+        <ol class="endnotes__list">
+          <li id="note-1"><strong>1. Phủ Thuận Thiên – huyện Quảng Đức:</strong> Đơn vị hành chính cổ của kinh đô Thăng Long dưới thời Lê – Nguyễn trước năm 1831; khu vực làng Khương Thượng nằm ngay phía ngoài vòng thành đất Đại La. <a class="en-back" href="#ref-1" aria-label="Quay lại vị trí 1">↩</a></li>
+          <li id="note-2"><strong>2. Thập nhị kình nghê quán:</strong> Cụm chữ Hán trong bài thơ <em>Loa Sơn điếu cổ</em> của Ngô Ngọc Du, nghĩa là "mười hai gò chôn xác quân xâm lược" (kình nghê là ẩn dụ chỉ thế lực hung bạo). <a class="en-back" href="#ref-2" aria-label="Quay lại vị trí 2">↩</a></li>
+          <li id="note-3"><strong>3. Trường thi Bác Cử:</strong> Trường thi võ cấp quốc gia thời Lê – Trịnh đặt tại khu vực xứ Đống Đa từ năm Bảo Thái thứ 5 (1724) để tuyển chọn võ tướng. <a class="en-back" href="#ref-3" aria-label="Quay lại vị trí 3">↩</a></li>
+          <li id="note-4"><strong>4. Trung Liệt Miếu:</strong> Ngôi miếu nguyên lập năm Chính Hòa thứ 6 (1685) tại thôn Văn Tân (phố Nguyễn Khuyến), dời về đỉnh Gò Đống Đa cuối thế kỷ XIX để thờ Lê Lai và các trung thần chống Pháp (Nguyễn Tri Phương, Nguyễn Lâm, Hoàng Diệu), rồi phối thờ bài vị vua Quang Trung từ năm 1946. <a class="en-back" href="#ref-4" aria-label="Quay lại vị trí 4">↩</a></li>
+          <li id="note-5"><strong>5. Lối bậc đá kiểu chữ "chi":</strong> Lối bậc cấp thiết kế uốn khúc hình chữ "chi" (之) theo triết lý kiến trúc truyền thống nhằm tạo nhịp bước khoan thai, trang nghiêm khi tiến lên không gian thờ tự trên đỉnh gò. <a class="en-back" href="#ref-5" aria-label="Quay lại vị trí 5">↩</a></li>
+          <li id="note-6"><strong>6. Ngọc tỷ "Sắc mệnh chi bảo":</strong> Ấn tín triều Tây Sơn tượng trưng cho mệnh lệnh tối cao của Hoàng đế Quang Trung trong các chiếu dụ và chỉ huy quân sự. <a class="en-back" href="#ref-6" aria-label="Quay lại vị trí 6">↩</a></li>
+          <li id="note-7"><strong>7. Kiến trúc chữ "Nhị" (二):</strong> Mặt bằng gồm hai nếp nhà (Đại bái phía trước và Hậu cung phía sau) đặt song song, nối thông qua khoảng sân lọng nhỏ ở giữa. <a class="en-back" href="#ref-7" aria-label="Quay lại vị trí 7">↩</a></li>
+          <li id="note-8"><strong>8. Bộ bát xà mâu &amp; thuyền Đại Hiệu:</strong> Hai hiện vật trưng bày tiêu biểu tại Nhà trưng bày — gồm bộ binh khí nghi trượng tám cây xà mâu và mô hình chiến thuyền cỡ lớn trang bị đại bác thời Tây Sơn. <a class="en-back" href="#ref-8" aria-label="Quay lại vị trí 8">↩</a></li>
+        </ol>
+      </aside>
+    </article>
+
+    <nav class="topic-pager" aria-label="Chuyển chuyên đề liên quan">
+      <a class="topic-pager__link" href="./chien-thuat-1789.html">← Chuyên đề 01: Chiến thuật 1789</a>
+      <a class="topic-pager__link" href="./van-hoc-su-lieu.html">Chuyên đề 03: Văn học &amp; Sử liệu →</a>
+    </nav>
+
+    <div class="return-home-wrap">
+      <a class="return-home-btn" href="./index.html#chuyen-de-qr" aria-label="Quay lại trang chính" title="Quay lại trang chính">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5"/>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+        </svg>
+      </a>
+    </div>
+
+    <div id="sources-footer-root" data-variant="topic"></div>
+  </main>
+
+  <button id="corner-qr-btn" class="corner-qr" type="button" aria-label="Phóng to mã QR chuyên đề">
+    <span id="corner-qr-box" class="corner-qr__box" aria-hidden="true"></span>
+    <span class="corner-qr__label">QR</span>
+    <svg class="corner-qr__mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/>
+    </svg>
+  </button>
+
+  <button id="voice-toggle-btn" class="voice-fab" type="button" aria-pressed="false" aria-label="Nghe giọng đọc AI" title="Nghe giọng đọc AI">
+    <svg class="voice-fab__icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+    </svg>
+    <svg class="voice-fab__icon-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line class="wave-bar wave-bar--1" x1="5" y1="8" x2="5" y2="16"/>
+      <line class="wave-bar wave-bar--2" x1="10" y1="5" x2="10" y2="19"/>
+      <line class="wave-bar wave-bar--3" x1="15" y1="7" x2="15" y2="17"/>
+      <line class="wave-bar wave-bar--1" x1="20" y1="9" x2="20" y2="15"/>
+    </svg>
+  </button>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <h2 id="lightbox-title" class="lightbox__title">Ảnh tư liệu</h2>
+        <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Đóng hộp xem ảnh">×</button>
+      </div>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" class="lightbox__img" alt="" referrerpolicy="no-referrer">
+      </figure>
+      <div class="lightbox__footer">
+        <p id="lightbox-caption" class="lightbox__caption"></p>
+        <div class="lightbox__nav">
+          <span id="lightbox-counter" class="pill pill--cat">1 / 1</span>
+          <button id="lightbox-prev" class="lightbox__nav-btn" type="button" aria-label="Ảnh trước">← Trước</button>
+          <button id="lightbox-next" class="lightbox__nav-btn" type="button" aria-label="Ảnh tiếp theo">Sau →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal__dialog">
+      <div class="qr-modal__head">
+        <h2 id="qr-modal-title" class="qr-modal__title">Mã QR chuyên đề</h2>
+        <button id="qr-modal-close" class="qr-modal__close" type="button" aria-label="Đóng mã QR">×</button>
+      </div>
+      <div id="qr-modal-box" class="qr-modal__box"></div>
+      <p id="qr-modal-url" class="qr-modal__url"></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -563,9 +563,50 @@
     }
   }
 
+  function renderQrTopicsHub() {
+    const grid = document.getElementById('qr-topics-grid');
+    const config = window.HERITAGE_MEDIA_CONFIG;
+    if (!grid || !config || !Array.isArray(config.topics)) return;
+
+    grid.replaceChildren();
+
+    config.topics.forEach(function (topic) {
+      const card = el('a', 'qr-topic-card spot');
+      card.href = topic.href;
+
+      const top = el('div', 'qr-topic-card__top');
+      const order = el('span', 'qr-topic-card__order', topic.order);
+      const qrBox = el('div', 'qr-topic-card__qr');
+      qrBox.setAttribute('aria-hidden', 'true');
+
+      if (window.HeritageQR) {
+        const targetUrl = window.HeritageQR.resolveTopicUrl(topic.href);
+        window.HeritageQR.renderTo(qrBox, targetUrl, { size: 76 });
+      }
+
+      top.append(order, qrBox);
+
+      const title = el('h3', 'qr-topic-card__title', topic.title);
+      const lead = el('p', 'qr-topic-card__lead', topic.lead);
+
+      const cta = el('div', 'qr-topic-card__cta');
+      const ctaLabel = el('span', '', 'Mở trang chuyên đề');
+      const ctaArrow = el('span', '', '→');
+      cta.append(ctaLabel, ctaArrow);
+
+      card.append(top, title, lead, cta);
+      grid.appendChild(card);
+    });
+
+    if (window.HeritageMotion) {
+      window.HeritageMotion.bindSpotlights(grid);
+    }
+  }
+
   async function init() {
     cacheDom();
     bindLightboxEvents();
+    renderQrTopicsHub();
 
     if (window.HeritageMotion) {
       window.HeritageMotion.initScrollProgress();

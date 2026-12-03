@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lễ hội Gò Đống Đa, Giáo dục &amp; Bảo tồn Đô thị — Gò Đống Đa</title>
+  <meta name="description" content="Khảo cứu diễn trình Lễ hội Gò Đống Đa mùng 5 Tết từ đình Khương Thượng, dấu ấn tổ chức năm 2026, số hóa di sản và bảo tồn giữa lòng đô thị phường Đống Đa.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/topic.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="./js/qrcode.min.js"></script>
+  <script defer src="./js/media-config.js"></script>
+  <script defer src="./js/qr-render.js"></script>
+  <script defer src="./js/motion.js"></script>
+  <script defer src="./js/topic-app.js"></script>
+  <script defer src="./js/sources-footer.js"></script>
+  <script defer src="./js/audio-narration.js"></script>
+</head>
+<body data-topic-id="le-hoi-bao-ton">
+  <a class="skip-link" href="#noi-dung">Chuyển tới nội dung chính</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <header class="topic-header">
+    <div class="container topic-header__inner">
+      <a class="brand" href="./index.html" aria-label="Trang chủ Di tích Gò Đống Đa">
+        <span class="brand__seal" aria-hidden="true">
+          <svg class="brand__logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5c0-1.6.9-2.8 2.2-3.2"/>
+            <path d="M12 6.5c-4.4 0-7.5 2.7-7.5 6.8 0 4.1 3.1 6.7 7.5 6.7s7.5-2.6 7.5-6.7c0-4.1-3.1-6.8-7.5-6.8Z"/>
+            <path d="M12 6.5c-2.1 0-3.6 2.7-3.6 6.8 0 4.1 1.5 6.7 3.6 6.7s3.6-2.6 3.6-6.7c0-4.1-1.5-6.8-3.6-6.8Z"/>
+            <path d="M12 6.5v13.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Gò Đống Đa</span>
+          <span class="brand__sub">Di tích Quốc gia Đặc biệt</span>
+        </span>
+      </a>
+
+      <nav class="topic-nav" aria-label="Chuyển chuyên đề">
+        <a class="topic-nav__link" href="./chien-thuat-1789.html">
+          <span class="topic-nav__num">01</span>
+          <span class="topic-nav__label">Chiến thuật 1789</span>
+        </a>
+        <a class="topic-nav__link" href="./kien-truc-hien-vat.html">
+          <span class="topic-nav__num">02</span>
+          <span class="topic-nav__label">Kiến trúc</span>
+        </a>
+        <a class="topic-nav__link" href="./van-hoc-su-lieu.html">
+          <span class="topic-nav__num">03</span>
+          <span class="topic-nav__label">Văn học</span>
+        </a>
+        <a class="topic-nav__link is-active" href="./le-hoi-bao-ton.html" aria-current="page">
+          <span class="topic-nav__num">04</span>
+          <span class="topic-nav__label">Lễ hội</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="noi-dung" class="article-shell">
+    <article data-narration-root>
+      <header class="article-hero">
+        <p class="article-hero__kicker">
+          <span class="article-hero__dot" aria-hidden="true"></span>
+          <span>Chuyên đề 04 · Di sản Đương đại</span>
+        </p>
+        <h1 class="article-hero__title">Lễ hội Gò Đống Đa, Giáo dục Học đường &amp; Bảo tồn Đô thị</h1>
+        <p class="article-hero__lead">
+          Hằng năm vào mùng&nbsp;5 tháng Giêng Âm lịch, nghi lễ rước Thần và Rồng lửa Thăng Long từ đình Khương Thượng về Gò Đống Đa lại hòa quyện cùng đời sống văn hóa, giáo dục và công tác bảo tồn của phường Đống Đa.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">Mùng 5 Tết</span>
+            <span class="kpi-card__label">Ngày chính hội truyền thống hằng năm</span>
+          </div>
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">237 năm (2026)</span>
+            <span class="kpi-card__label">Dấu ấn chính quyền phường Đống Đa chủ trì</span>
+          </div>
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">08h00 – 18h00</span>
+            <span class="kpi-card__label">Thời gian mở cửa hành lễ hằng ngày</span>
+          </div>
+        </div>
+
+        <figure class="article-figure article-figure--lead" data-img-slot="t4-lead" data-lightbox>
+          <div class="article-figure__frame">
+            <img src="" alt="" referrerpolicy="no-referrer">
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </header>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">01</span>Nghi lễ mùng 5 Tết từ đình Khương Thượng</h2>
+        <p>
+          Lễ hội Gò Đống Đa — còn gọi là Lễ hội Chiến thắng hay Giỗ trận Đống Đa<a id="ref-1" class="en-ref" href="#note-1" aria-label="Chú giải 1">1</a> — được tổ chức thường niên vào ngày mùng&nbsp;5 tháng Giêng Âm lịch (các hoạt động đón hội thường kéo dài từ mùng&nbsp;4 đến hết mùng&nbsp;6 Tết) để tưởng nhớ công lao Hoàng đế Quang Trung và nghĩa quân Tây Sơn. Cùng ngày mùng&nbsp;5 Tết tại tỉnh Bình Định cũng diễn ra lễ hội kỷ niệm tại Đền thờ Tây Sơn Tam Kiệt – Bảo tàng Quang Trung.
+        </p>
+        <p>
+          Tại Hà Nội, nghi lễ sáng mùng&nbsp;5 Tết khởi đầu từ tinh mơ tại đình làng Khương Thượng với cờ Đại, cờ Ngũ Hành, lễ tế Thần và dâng 6 tuần rượu. Sau ba hồi chín tiếng trống lệnh xuất quân, đám rước Thần mừng chiến thắng từ đình Khương Thượng tiến về Gò Đống Đa gồm đầy đủ cờ Tiết Mao, cờ Ngũ Hành, cờ Tứ Linh<a id="ref-2" class="en-ref" href="#note-2" aria-label="Chú giải 2">2</a>, biển Tĩnh Túc – Hồi Tị<a id="ref-3" class="en-ref" href="#note-3" aria-label="Chú giải 3">3</a>, Trống Cái, Hiệu Trống, Hiệu Chiêng, Chấp Kích, Phường Nhạc và Kiệu Long Đình có hai Lọng Vàng che. Cuối đoàn rước là hình tượng Rồng lửa Thăng Long<a id="ref-4" class="en-ref" href="#note-4" aria-label="Chú giải 4">4</a>, gợi lại chiến thuật nhân dân Khương Thượng dùng bùi nhùi rơm bện rồng lửa yểm trợ Đô đốc Long đánh đồn năm 1789.
+        </p>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">02</span>Phần hội dân gian &amp; Dấu ấn tổ chức năm 2026</h2>
+        <p>
+          Tại Gò Đống Đa, sau nghi thức dâng hương, dâng hoa trang trọng trước tượng đài và đền thờ, phần hội diễn ra sôi nổi với màn sử thi tái hiện chiến thắng, múa rồng, cờ người, cờ tướng, đấu võ cổ truyền (gồm cả nội dung nam và nữ), viết thư pháp, hát Quan họ, Chầu văn<a id="ref-5" class="en-ref" href="#note-5" aria-label="Chú giải 5">5</a>, múa rối nước và trích đoạn tuồng.
+        </p>
+        <p>
+          Tại Lễ hội Gò Đống Đa năm 2026 (kỷ niệm 237 năm chiến thắng, tổ chức trong hai ngày 21–22/02/2026 tức mùng&nbsp;5–6 tháng Giêng năm Bính Ngọ), quy trình tổ chức ghi nhận dấu mốc mới theo mô hình chính quyền hai cấp: Đảng ủy, HĐND, UBND, Ủy ban MTTQ Việt Nam phường Đống Đa lần đầu tiên chủ trì toàn bộ lễ hội. Buổi lễ có sự tham dự của lãnh đạo Trung ương, Thành phố Hà Nội cùng đại biểu tỉnh Gia Lai (đơn vị kết nghĩa với phường Đống Đa), kết hợp màn trình diễn sử thi hai chương (<em>Chiến thắng Ngọc Hồi – Đống Đa 1789</em> và <em>Mùa xuân khát vọng vươn mình</em>) do Nhà hát Sân khấu truyền thống Quốc gia Việt Nam thực hiện.
+        </p>
+
+        <div class="figure-grid figure-grid--2">
+          <figure class="article-figure" data-img-slot="t4-dragon" data-lightbox>
+            <div class="article-figure__frame article-figure__frame--4x3">
+              <img src="" alt="" referrerpolicy="no-referrer">
+            </div>
+            <figcaption></figcaption>
+          </figure>
+          <figure class="article-figure" data-img-slot="t4-procession" data-lightbox>
+            <div class="article-figure__frame article-figure__frame--4x3">
+              <img src="" alt="" referrerpolicy="no-referrer">
+            </div>
+            <figcaption></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">03</span>Giáo dục học đường &amp; Hạ tầng số hóa di sản</h2>
+        <p>
+          Gò Đống Đa giữ vai trò là một không gian giáo dục ngoại khóa trọng yếu của Thủ đô. Trung tâm Văn hóa – Thông tin và Thể thao phường Đống Đa (đơn vị trực tiếp quản lý di tích, mở cửa từ 08h00 đến 18h00 hằng ngày) thường xuyên phối hợp với các trường học trên địa bàn và cả nước tổ chức lễ dâng hương, báo công, kết nạp Đoàn – Đội trước tượng đài Quang Trung và các buổi sinh hoạt chuyên đề truyền thống.
+        </p>
+        <p>
+          Song hành cùng hoạt động thực địa, hạ tầng công nghệ tại di tích đã được đầu tư đồng bộ qua cổng thông tin <em>godongda.vn</em> với chuyên mục tham quan toàn cảnh 360°, hệ thống bản đồ số <em>Dongda360</em> và mạng lưới mã QR đặt tại các điểm di tích giúp học sinh, du khách quét mã xem ảnh 360°, nghe thuyết minh âm thanh, đồng thời kết nối trực tiếp với các phòng chiếu phim tư liệu trong Nhà trưng bày.
+        </p>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">04</span>Bảo tồn di sản giữa lòng đô thị nội đô</h2>
+        <p>
+          Công tác gìn giữ không gian Gò Đống Đa đặt ra hai bài toán thực tế. Trước hết là áp lực mật độ đô thị nội đô: phường Đống Đa đạt mật độ dân số ước khoảng 39.303 người/km² trên quỹ đất 2,07&nbsp;km². Dù nằm trọn trong Quy hoạch phân khu đô thị H1-3<a id="ref-6" class="en-ref" href="#note-6" aria-label="Chú giải 6">6</a> với định hướng hạn chế công trình cao tầng để bảo vệ nội đô lịch sử, khu vực vẫn phải giải quyết lưu lượng thương mại, ùn tắc giao thông dịp đầu năm và sự cân đối hài hòa giữa sinh hoạt công viên cộng đồng với tính tôn nghiêm của nơi thờ tự.
+        </p>
+        <p>
+          Bên cạnh đó, việc đầu tư chăm lo thường nhật cho các hạng mục cổ như dấu tích nền móng và cổng tam quan Miếu Trung Liệt, mở rộng hệ thống biển chỉ dẫn song ngữ, làm phong phú hoạt động văn hóa ngoài dịp Tết Nguyên đán cùng sự chung tay bền bỉ của cộng đồng cư dân Khương Thượng – Thịnh Quang – Nam Đồng và các thế hệ nghệ nhân chính là chìa khóa bảo đảm sức sống lâu dài cho di tích.
+        </p>
+
+        <figure class="article-figure" data-img-slot="t4-park" data-lightbox>
+          <div class="article-figure__frame">
+            <img src="" alt="" referrerpolicy="no-referrer">
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </section>
+
+      <aside class="endnotes" aria-labelledby="endnotes-heading">
+        <h2 id="endnotes-heading" class="endnotes__title">Chú giải nghi lễ &amp; quy hoạch</h2>
+        <ol class="endnotes__list">
+          <li id="note-1"><strong>1. Giỗ trận Đống Đa:</strong> Tên gọi dân gian dành cho lễ tưởng niệm ngày mùng 5 Tết tại vùng Khương Thượng – Đống Đa; ngay cả trong thời Pháp thuộc khi lễ hội bị hạn chế, người dân địa phương vẫn lặng lẽ duy trì tục cúng giỗ trận tại gia đình và đình làng. <a class="en-back" href="#ref-1" aria-label="Quay lại vị trí 1">↩</a></li>
+          <li id="note-2"><strong>2. Cờ Tiết Mao &amp; Cờ Tứ Linh:</strong> Hai bộ cờ nghi trượng truyền thống đi đầu đám rước; đội chân cờ mặc trang phục lễ hội cổ truyền gồm nón dấu, áo màu, nẹp đỏ và thắt lưng bó que. <a class="en-back" href="#ref-2" aria-label="Quay lại vị trí 2">↩</a></li>
+          <li id="note-3"><strong>3. Biển Tĩnh Túc – Hồi Tị:</strong> Đôi biển gỗ sơn son thếp vàng mang trong đám rước truyền thống với hàm ý giữ trật tự trang nghiêm ("Tĩnh Túc") và nhường lối cho đoàn rước thần ("Hồi Tị"). <a class="en-back" href="#ref-3" aria-label="Quay lại vị trí 3">↩</a></li>
+          <li id="note-4"><strong>4. Rồng lửa Thăng Long:</strong> Màn múa rồng bện bằng chất liệu truyền thống mô phỏng chiến thuật đánh lửa của nghĩa quân Tây Sơn và nhân dân Khương Thượng rạng sáng mùng 5 Tết Kỷ Dậu 1789. <a class="en-back" href="#ref-4" aria-label="Quay lại vị trí 4">↩</a></li>
+          <li id="note-5"><strong>5. Chầu văn &amp; Cờ người:</strong> Hai loại hình diễn xướng và trò chơi dân gian đặc trưng trong phần hội: hát Chầu văn phục vụ nghi lễ tín ngưỡng dân gian và đánh cờ tướng bằng người thật đóng vai quân cờ trên sân lễ hội. <a class="en-back" href="#ref-5" aria-label="Quay lại vị trí 5">↩</a></li>
+          <li id="note-6"><strong>6. Quy hoạch phân khu đô thị H1-3:</strong> Đồ án quy hoạch do UBND thành phố Hà Nội ban hành năm 2021 nhằm kiểm soát chiều cao công trình, bảo tồn không gian xanh và cấu trúc di sản khu vực nội đô lịch sử. <a class="en-back" href="#ref-6" aria-label="Quay lại vị trí 6">↩</a></li>
+        </ol>
+      </aside>
+    </article>
+
+    <nav class="topic-pager" aria-label="Chuyển chuyên đề liên quan">
+      <a class="topic-pager__link" href="./van-hoc-su-lieu.html">← Chuyên đề 03: Văn học &amp; Sử liệu</a>
+      <a class="topic-pager__link" href="./chien-thuat-1789.html">Chuyên đề 01: Chiến thuật 1789 →</a>
+    </nav>
+
+    <div class="return-home-wrap">
+      <a class="return-home-btn" href="./index.html#chuyen-de-qr" aria-label="Quay lại trang chính" title="Quay lại trang chính">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5"/>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+        </svg>
+      </a>
+    </div>
+
+    <div id="sources-footer-root" data-variant="topic"></div>
+  </main>
+
+  <button id="corner-qr-btn" class="corner-qr" type="button" aria-label="Phóng to mã QR chuyên đề">
+    <span id="corner-qr-box" class="corner-qr__box" aria-hidden="true"></span>
+    <span class="corner-qr__label">QR</span>
+    <svg class="corner-qr__mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/>
+    </svg>
+  </button>
+
+  <button id="voice-toggle-btn" class="voice-fab" type="button" aria-pressed="false" aria-label="Nghe giọng đọc AI" title="Nghe giọng đọc AI">
+    <svg class="voice-fab__icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+    </svg>
+    <svg class="voice-fab__icon-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line class="wave-bar wave-bar--1" x1="5" y1="8" x2="5" y2="16"/>
+      <line class="wave-bar wave-bar--2" x1="10" y1="5" x2="10" y2="19"/>
+      <line class="wave-bar wave-bar--3" x1="15" y1="7" x2="15" y2="17"/>
+      <line class="wave-bar wave-bar--1" x1="20" y1="9" x2="20" y2="15"/>
+    </svg>
+  </button>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <h2 id="lightbox-title" class="lightbox__title">Ảnh tư liệu</h2>
+        <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Đóng hộp xem ảnh">×</button>
+      </div>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" class="lightbox__img" alt="" referrerpolicy="no-referrer">
+      </figure>
+      <div class="lightbox__footer">
+        <p id="lightbox-caption" class="lightbox__caption"></p>
+        <div class="lightbox__nav">
+          <span id="lightbox-counter" class="pill pill--cat">1 / 1</span>
+          <button id="lightbox-prev" class="lightbox__nav-btn" type="button" aria-label="Ảnh trước">← Trước</button>
+          <button id="lightbox-next" class="lightbox__nav-btn" type="button" aria-label="Ảnh tiếp theo">Sau →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal__dialog">
+      <div class="qr-modal__head">
+        <h2 id="qr-modal-title" class="qr-modal__title">Mã QR chuyên đề</h2>
+        <button id="qr-modal-close" class="qr-modal__close" type="button" aria-label="Đóng mã QR">×</button>
+      </div>
+      <div id="qr-modal-box" class="qr-modal__box"></div>
+      <p id="qr-modal-url" class="qr-modal__url"></p>
+    </div>
+  </div>
+</body>
+</html>

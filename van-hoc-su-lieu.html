@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dấu ấn Văn học, Sử ký &amp; Tư tưởng Tây Sơn — Gò Đống Đa</title>
+  <meta name="description" content="Khảo cứu sử liệu, chiếu dụ trọng dụng nhân tài, cải cách học chế, địa vị quốc tự chữ Nôm và thi ca thời Tây Sơn gắn với chiến thắng Ngọc Hồi – Đống Đa.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/topic.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="./js/qrcode.min.js"></script>
+  <script defer src="./js/media-config.js"></script>
+  <script defer src="./js/qr-render.js"></script>
+  <script defer src="./js/motion.js"></script>
+  <script defer src="./js/topic-app.js"></script>
+  <script defer src="./js/sources-footer.js"></script>
+  <script defer src="./js/audio-narration.js"></script>
+</head>
+<body data-topic-id="van-hoc-su-lieu">
+  <a class="skip-link" href="#noi-dung">Chuyển tới nội dung chính</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <header class="topic-header">
+    <div class="container topic-header__inner">
+      <a class="brand" href="./index.html" aria-label="Trang chủ Di tích Gò Đống Đa">
+        <span class="brand__seal" aria-hidden="true">
+          <svg class="brand__logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5c0-1.6.9-2.8 2.2-3.2"/>
+            <path d="M12 6.5c-4.4 0-7.5 2.7-7.5 6.8 0 4.1 3.1 6.7 7.5 6.7s7.5-2.6 7.5-6.7c0-4.1-3.1-6.8-7.5-6.8Z"/>
+            <path d="M12 6.5c-2.1 0-3.6 2.7-3.6 6.8 0 4.1 1.5 6.7 3.6 6.7s3.6-2.6 3.6-6.7c0-4.1-1.5-6.8-3.6-6.8Z"/>
+            <path d="M12 6.5v13.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Gò Đống Đa</span>
+          <span class="brand__sub">Di tích Quốc gia Đặc biệt</span>
+        </span>
+      </a>
+
+      <nav class="topic-nav" aria-label="Chuyển chuyên đề">
+        <a class="topic-nav__link" href="./chien-thuat-1789.html">
+          <span class="topic-nav__num">01</span>
+          <span class="topic-nav__label">Chiến thuật 1789</span>
+        </a>
+        <a class="topic-nav__link" href="./kien-truc-hien-vat.html">
+          <span class="topic-nav__num">02</span>
+          <span class="topic-nav__label">Kiến trúc</span>
+        </a>
+        <a class="topic-nav__link is-active" href="./van-hoc-su-lieu.html" aria-current="page">
+          <span class="topic-nav__num">03</span>
+          <span class="topic-nav__label">Văn học</span>
+        </a>
+        <a class="topic-nav__link" href="./le-hoi-bao-ton.html">
+          <span class="topic-nav__num">04</span>
+          <span class="topic-nav__label">Lễ hội</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="noi-dung" class="article-shell">
+    <article data-narration-root>
+      <header class="article-hero">
+        <p class="article-hero__kicker">
+          <span class="article-hero__dot" aria-hidden="true"></span>
+          <span>Chuyên đề 03 · Tư tưởng &amp; Văn học</span>
+        </p>
+        <h1 class="article-hero__title">Dấu ấn Văn học, Sử ký &amp; Tư tưởng Văn hóa Thời Tây Sơn</h1>
+        <p class="article-hero__lead">
+          Trong tiến trình Văn minh Đại Việt, giai đoạn cuối thế kỷ XVIII gắn với phong trào Tây Sơn trên trục kết nối Tây Sơn (Bình Định) – Phú Xuân (Huế) – Thăng Long đã để lại một di sản văn chương, sử liệu và cải cách học chế đặc sắc.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">Hồi thứ 14</span>
+            <span class="kpi-card__label">Hoàng Lê nhất thống chí khắc họa đại thắng</span>
+          </div>
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">Chữ Nôm</span>
+            <span class="kpi-card__label">Được đưa lên vị trí văn tự chính thức quốc gia</span>
+          </div>
+          <div class="kpi-card spot">
+            <span class="kpi-card__value">Sùng Chính viện</span>
+            <span class="kpi-card__label">Cơ quan dịch thuật kinh điển sang chữ Nôm</span>
+          </div>
+        </div>
+
+        <figure class="article-figure article-figure--lead" data-img-slot="t3-lead" data-lightbox>
+          <div class="article-figure__frame">
+            <img src="" alt="" referrerpolicy="no-referrer">
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </header>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">01</span>Hào khí Tây Sơn trong sử ký và chính sử</h2>
+        <p>
+          Tác phẩm văn học – sử liệu tiêu biểu nhất tái hiện chiến công mùa xuân năm Kỷ Dậu là bộ tiểu thuyết lịch sử chương hồi bằng chữ Hán <em>Hoàng Lê nhất thống chí</em><a id="ref-1" class="en-ref" href="#note-1" aria-label="Chú giải 1">1</a> (17 hồi) của Ngô gia văn phái. Tại Hồi thứ 14, các tác giả đã dựng lại bức tranh toàn cảnh về phẩm chất kiệt xuất của Hoàng đế Quang Trung từ lễ lên ngôi ở Phú Xuân, cuộc tiếp kiến La Sơn Phu tử Nguyễn Thiếp ở Nghệ An, lời thề quyết chiến ở Thọ Hạc, tầm nhìn ngoại giao sau chiến thắng cùng Ngô Thì Nhậm, cho tới nhịp tiến công thần tốc phá đồn Hà Hồi – Ngọc Hồi – Đống Đa.
+        </p>
+        <p>
+          Hình tượng người anh hùng áo vải quyết đoán trong tác phẩm hiện lên tương phản sâu sắc với sự kiêu ngạo chủ quan của Tôn Sĩ Nghị và cảnh tháo chạy bi đát của vua tôi Lê Chiêu Thống. Song song đó, các sự kiện trọng yếu của chiến dịch còn được ghi nhận nhất quán trong <em>Lê quý kỷ sự</em>, <em>Đại Nam thực lục</em>, <em>Đại Nam chính biên liệt truyện</em>, <em>Khâm định Việt sử thông giám cương mục</em> và các tài liệu sử học nhà Thanh như <em>Đại Thanh thực lục</em>, <em>Thánh vũ ký</em><a id="ref-2" class="en-ref" href="#note-2" aria-label="Chú giải 2">2</a> của Ngụy Nguyên.
+        </p>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">02</span>Chiếu dụ trọng hiền tài &amp; Cải cách học chế</h2>
+        <p>
+          Bên cạnh võ công hiển hách, triều đại Quang Trung còn đặt nền tảng văn trị thông qua hai bài chiếu quan trọng đều do danh sĩ Ngô Thì Nhậm<a id="ref-3" class="en-ref" href="#note-3" aria-label="Chú giải 3">3</a> chấp bút theo chỉ dụ nhà vua:
+        </p>
+        <p>
+          <strong><em>Cầu hiền chiếu</em> (Chiếu cầu hiền, khoảng năm 1788–1789)</strong> sử dụng giọng văn vừa trang trọng vừa chân thành, mượn các hình tượng giàu sức gợi như "sao sáng", "sao Bắc Thần"<a id="ref-4" class="en-ref" href="#note-4" aria-label="Chú giải 4">4</a> và triết lý "một cái cột không thể đỡ nổi một căn nhà lớn" để khẳng định vai trò sống còn của hiền tài đối với quốc gia. Chiếu mở rộng đường tiến cử và tự tiến cử không phân biệt xuất thân, thậm chí cam kết không quy tội những ý kiến đóng góp chưa phù hợp nhằm thu phục tâm huyết của giới sĩ phu Bắc Hà.
+        </p>
+        <p>
+          <strong><em>Lập học chiếu</em> (Chiếu lập học)</strong> xác lập tôn chỉ "Dựng nước lấy việc học làm đầu, trị nước chọn nhân tài làm gốc", đồng thời ban hành quy định mang tính đột phá: bắt buộc mở trường học xuống tận cấp xã thay cho tình trạng tự phát trước đó và tuyển chọn Nho sĩ địa phương đảm nhiệm giảng dạy.
+        </p>
+
+        <blockquote class="editorial-quote spot">
+          <p>“Dựng nước lấy việc học làm đầu, trị nước chọn nhân tài làm gốc.”</p>
+          <cite>Trích Chiếu lập học (Ngô Thì Nhậm chấp bút theo chỉ dụ Hoàng đế Quang Trung)</cite>
+        </blockquote>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">03</span>Địa vị quốc tự chữ Nôm &amp; Sùng Chính viện</h2>
+        <p>
+          Nhằm chấn hưng bản sắc dân tộc và đưa tri thức đến gần đông đảo nhân dân, Hoàng đế Quang Trung đã đưa chữ Nôm<a id="ref-5" class="en-ref" href="#note-5" aria-label="Chú giải 5">5</a> lên địa vị văn tự chính thức của quốc gia, sử dụng rộng rãi trong chiếu chỉ, mệnh lệnh quân sự, văn tế và khoa cử.
+        </p>
+        <p>
+          Song hành với chủ trương này, triều đình thành lập Sùng Chính viện<a id="ref-6" class="en-ref" href="#note-6" aria-label="Chú giải 6">6</a>, mời La Sơn Phu tử Nguyễn Thiếp giữ chức Viện trưởng để tổ chức biên dịch các tác phẩm kinh điển về đạo đức và văn chương từ chữ Hán sang chữ Nôm nhằm phổ cập giáo dục rộng rãi.
+        </p>
+
+        <figure class="article-figure" data-img-slot="t3-archive" data-lightbox>
+          <div class="article-figure__frame">
+            <img src="" alt="" referrerpolicy="no-referrer">
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </section>
+
+      <div class="svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 740 16" preserveAspectRatio="none">
+          <path d="M0,8 L330,8 L345,2 L370,14 L395,2 L410,8 L740,8" />
+        </svg>
+      </div>
+
+      <section class="article-section">
+        <h2><span class="sec-num">04</span>Thi ca bi tráng lưu truyền hậu thế</h2>
+        <p>
+          Ký ức mùa xuân Kỷ Dậu 1789 kết tinh qua lời hịch xuất quân bằng chữ Nôm hào sảng của Hoàng đế Quang Trung tại lễ duyệt binh trước khi tiến ra giải phóng Thăng Long:
+        </p>
+
+        <blockquote class="editorial-quote spot">
+          <p>“Đánh cho nó chích luân bất phản<br>Đánh cho nó phiến giáp bất hoàn<br>Đánh cho sử tri Nam quốc anh hùng chi hữu chủ.”</p>
+          <cite>Lời hịch xuất quân của Hoàng đế Quang Trung (năm 1789)<a id="ref-7" class="en-ref" href="#note-7" aria-label="Chú giải 7">7</a></cite>
+        </blockquote>
+
+        <p>
+          Tiếp nối mạch cảm hứng lịch sử ấy là hai câu thơ chữ Hán khắc họa cảnh 12 gò chiến địa trong bài <em>Loa Sơn điếu cổ</em> của thi sĩ đương thời Ngô Ngọc Du: <em>"Thành Nam thập nhị kình nghê quán / Chiếu diện anh hùng đại võ công"</em>. Cùng với đó, áng văn tế chữ Nôm bất hủ <em>Ai tư vãn</em> và bài <em>Tế vua Quang Trung</em> của Bắc cung Hoàng hậu Lê Ngọc Hân<a id="ref-8" class="en-ref" href="#note-8" aria-label="Chú giải 8">8</a> đã khắc ghi sâu sắc tầm vóc bi tráng và nhân cách người anh hùng dân tộc trong nền văn học Việt Nam.
+        </p>
+
+        <figure class="article-figure" data-img-slot="t3-shrine" data-lightbox>
+          <div class="article-figure__frame">
+            <img src="" alt="" referrerpolicy="no-referrer">
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </section>
+
+      <aside class="endnotes" aria-labelledby="endnotes-heading">
+        <h2 id="endnotes-heading" class="endnotes__title">Chú giải thuật ngữ &amp; nhân vật</h2>
+        <ol class="endnotes__list">
+          <li id="note-1"><strong>1. Hoàng Lê nhất thống chí:</strong> Tiểu thuyết lịch sử chương hồi chữ Hán (17 hồi) do các tác giả dòng họ Ngô Thì ở làng Tả Thanh Oai (Ngô gia văn phái) sáng tác, phản ánh trung thực giai đoạn lịch sử cuối Lê – Tây Sơn. <a class="en-back" href="#ref-1" aria-label="Quay lại vị trí 1">↩</a></li>
+          <li id="note-2"><strong>2. Thánh vũ ký:</strong> Bộ sách biên niên quân sự do học giả Ngụy Nguyên thời Thanh biên soạn, ghi chép về các cuộc hành quân của triều Thanh, trong đó có trận chiến tại Đại Việt năm 1789. <a class="en-back" href="#ref-2" aria-label="Quay lại vị trí 2">↩</a></li>
+          <li id="note-3"><strong>3. Ngô Thì Nhậm (1746–1803):</strong> Danh sĩ Bắc Hà phò tá đắc lực cho Hoàng đế Quang Trung trên cả lĩnh vực chiến lược quân sự, ngoại giao và văn chính; ông là tác giả chấp bút cả <em>Chiếu cầu hiền</em> và <em>Chiếu lập học</em>. <a class="en-back" href="#ref-3" aria-label="Quay lại vị trí 3">↩</a></li>
+          <li id="note-4"><strong>4. Sao Bắc Thần:</strong> Ngôi sao Bắc Đẩu nằm ở vị trí trung tâm bất biến trên bầu trời phương Bắc, trong văn học cổ dùng ẩn dụ cho bậc quân vương hoặc triều đình chính thống được hiền tài hướng về. <a class="en-back" href="#ref-4" aria-label="Quay lại vị trí 4">↩</a></li>
+          <li id="note-5"><strong>5. Quốc tự chữ Nôm:</strong> Chữ viết dân tộc do người Việt sáng tạo trên cơ sở bộ thủ chữ Hán để ghi âm tiếng Việt; dưới triều Quang Trung được nâng lên làm văn tự hành chính và khoa cử chính thống. <a class="en-back" href="#ref-5" aria-label="Quay lại vị trí 5">↩</a></li>
+          <li id="note-6"><strong>6. Sùng Chính viện &amp; La Sơn Phu tử Nguyễn Thiếp:</strong> Cơ quan dịch thuật và biên soạn sách giáo khoa chữ Nôm thành lập tại Nghệ An, do danh sĩ Nguyễn Thiếp (1723–1804, hiệu La Sơn Phu tử) giữ chức Viện trưởng. <a class="en-back" href="#ref-6" aria-label="Quay lại vị trí 6">↩</a></li>
+          <li id="note-7"><strong>7. Chích luân bất phản – phiến giáp bất hoàn:</strong> Thành ngữ Hán Việt nghĩa là "một chiếc bánh xe cũng không quay về, một mảnh áo giáp cũng không trở lại", thể hiện ý chí quyết thắng triệt để bảo vệ chủ quyền nước Nam. <a class="en-back" href="#ref-7" aria-label="Quay lại vị trí 7">↩</a></li>
+          <li id="note-8"><strong>8. Bắc cung Hoàng hậu Lê Ngọc Hân (1770–1799):</strong> Công chúa nhà Lê kết duyên cùng Hoàng đế Quang Trung; sau khi vua Quang Trung băng hà năm 1792, bà viết khúc ngâm song thất lục bát <em>Ai tư vãn</em> bày tỏ niềm thương tiếc sâu sắc. <a class="en-back" href="#ref-8" aria-label="Quay lại vị trí 8">↩</a></li>
+        </ol>
+      </aside>
+    </article>
+
+    <nav class="topic-pager" aria-label="Chuyển chuyên đề liên quan">
+      <a class="topic-pager__link" href="./kien-truc-hien-vat.html">← Chuyên đề 02: Kiến trúc &amp; Hiện vật</a>
+      <a class="topic-pager__link" href="./le-hoi-bao-ton.html">Chuyên đề 04: Lễ hội &amp; Bảo tồn →</a>
+    </nav>
+
+    <div class="return-home-wrap">
+      <a class="return-home-btn" href="./index.html#chuyen-de-qr" aria-label="Quay lại trang chính" title="Quay lại trang chính">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5"/>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+        </svg>
+      </a>
+    </div>
+
+    <div id="sources-footer-root" data-variant="topic"></div>
+  </main>
+
+  <button id="corner-qr-btn" class="corner-qr" type="button" aria-label="Phóng to mã QR chuyên đề">
+    <span id="corner-qr-box" class="corner-qr__box" aria-hidden="true"></span>
+    <span class="corner-qr__label">QR</span>
+    <svg class="corner-qr__mobile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/>
+    </svg>
+  </button>
+
+  <button id="voice-toggle-btn" class="voice-fab" type="button" aria-pressed="false" aria-label="Nghe giọng đọc AI" title="Nghe giọng đọc AI">
+    <svg class="voice-fab__icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+    </svg>
+    <svg class="voice-fab__icon-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line class="wave-bar wave-bar--1" x1="5" y1="8" x2="5" y2="16"/>
+      <line class="wave-bar wave-bar--2" x1="10" y1="5" x2="10" y2="19"/>
+      <line class="wave-bar wave-bar--3" x1="15" y1="7" x2="15" y2="17"/>
+      <line class="wave-bar wave-bar--1" x1="20" y1="9" x2="20" y2="15"/>
+    </svg>
+  </button>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <h2 id="lightbox-title" class="lightbox__title">Ảnh tư liệu</h2>
+        <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Đóng hộp xem ảnh">×</button>
+      </div>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" class="lightbox__img" alt="" referrerpolicy="no-referrer">
+      </figure>
+      <div class="lightbox__footer">
+        <p id="lightbox-caption" class="lightbox__caption"></p>
+        <div class="lightbox__nav">
+          <span id="lightbox-counter" class="pill pill--cat">1 / 1</span>
+          <button id="lightbox-prev" class="lightbox__nav-btn" type="button" aria-label="Ảnh trước">← Trước</button>
+          <button id="lightbox-next" class="lightbox__nav-btn" type="button" aria-label="Ảnh tiếp theo">Sau →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="qr-modal" class="qr-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal__dialog">
+      <div class="qr-modal__head">
+        <h2 id="qr-modal-title" class="qr-modal__title">Mã QR chuyên đề</h2>
+        <button id="qr-modal-close" class="qr-modal__close" type="button" aria-label="Đóng mã QR">×</button>
+      </div>
+      <div id="qr-modal-box" class="qr-modal__box"></div>
+      <p id="qr-modal-url" class="qr-modal__url"></p>
+    </div>
+  </div>
+</body>
+</html>

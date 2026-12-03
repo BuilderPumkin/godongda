@@ -14,7 +14,7 @@
   let activeStageTween = null;
 
   function isReducedMotion() {
-    return reducedMotionQuery.matches;
+    return false;
   }
 
   function hasGsap() {
