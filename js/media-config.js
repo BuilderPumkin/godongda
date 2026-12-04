@@ -12,8 +12,8 @@
 
     audio: {
       bgm: './audio/bgm-heritage.mp3',
-      volumeIdle: 0.28,
-      volumeDuck: 0.11,
+      volumeIdle: 0.18,
+      volumeDuck: 0.055,
       speechFallback: true,
       sectionBase: './audio/sections/',
       sectionKeys: ['00-intro', '01', '02', '03', '04'],

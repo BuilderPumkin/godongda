@@ -10,11 +10,6 @@
   'use strict';
 
   function init() {
-    const voiceBtn = document.getElementById('voice-toggle-btn');
-    const articleRoot = document.querySelector('[data-narration-root]');
-    if (!voiceBtn || !articleRoot) return;
-
-    const topicId = document.body.dataset.topicId || '';
     const config = (global.HERITAGE_MEDIA_CONFIG && global.HERITAGE_MEDIA_CONFIG.audio) || {};
     const bgmSrc = config.bgm || './audio/bgm-heritage.mp3';
     const sectionBase = config.sectionBase || './audio/sections/';
@@ -22,19 +17,194 @@
       ? config.sectionKeys
       : ['00-intro', '01', '02', '03', '04'];
     const scriptsUrl = config.scriptsUrl || './data/narration-scripts.json';
-    const volumeIdle = typeof config.volumeIdle === 'number' ? config.volumeIdle : 0.28;
-    const volumeDuck = typeof config.volumeDuck === 'number' ? config.volumeDuck : 0.11;
+    const volumeIdle = typeof config.volumeIdle === 'number' ? config.volumeIdle : 0.18;
+    const volumeDuck = typeof config.volumeDuck === 'number' ? config.volumeDuck : 0.055;
     const allowSpeechFallback = config.speechFallback !== false;
 
-    const DEBOUNCE_MS = 180;
-    const FADE_OUT_MS = 160;
+    const BGM_TIME_KEY = 'heritage_bgm_time';
+    const BGM_FADE_MS = 260;
 
     let bgmAudio = null;
     let bgmAvailable = false;
     let bgmStarted = false;
+    let bgmStarting = false;
+    let bgmFadeTimer = null;
+    let lastSavedAt = 0;
 
     let voiceEnabled = false;
     let isSpeaking = false;
+
+    function saveBgmTime() {
+      if (!bgmAudio || !Number.isFinite(bgmAudio.currentTime)) return;
+      try {
+        global.sessionStorage.setItem(BGM_TIME_KEY, bgmAudio.currentTime.toFixed(2));
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn sessionStorage
+      }
+    }
+
+    function restoreBgmTime() {
+      if (!bgmAudio) return;
+      try {
+        const raw = global.sessionStorage.getItem(BGM_TIME_KEY);
+        const saved = raw !== null ? parseFloat(raw) : NaN;
+        if (Number.isFinite(saved) && saved > 0 && (!Number.isFinite(bgmAudio.duration) || saved < bgmAudio.duration)) {
+          bgmAudio.currentTime = saved;
+        }
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn sessionStorage
+      }
+    }
+
+    function fadeBgmTo(targetVol, durationMs) {
+      if (!bgmAudio) return;
+      const clampedTarget = Math.min(1, Math.max(0, targetVol));
+      global.clearInterval(bgmFadeTimer);
+      bgmFadeTimer = null;
+
+      let currentVol = bgmAudio.volume;
+      if (Math.abs(currentVol - clampedTarget) < 0.004) {
+        bgmAudio.volume = clampedTarget;
+        return;
+      }
+
+      const ms = typeof durationMs === 'number' && durationMs > 0 ? durationMs : BGM_FADE_MS;
+      const stepMs = 25;
+      const steps = Math.max(1, Math.round(ms / stepMs));
+      const delta = (clampedTarget - currentVol) / steps;
+      let count = 0;
+
+      bgmFadeTimer = global.setInterval(function () {
+        count += 1;
+        if (count >= steps) {
+          bgmAudio.volume = clampedTarget;
+          global.clearInterval(bgmFadeTimer);
+          bgmFadeTimer = null;
+        } else {
+          bgmAudio.volume = Math.min(1, Math.max(0, currentVol + delta * count));
+        }
+      }, stepMs);
+    }
+
+    function setupBgm() {
+      if (!bgmSrc) return;
+      bgmAudio = new Audio(bgmSrc);
+      bgmAudio.loop = true;
+      bgmAudio.preload = 'auto';
+      bgmAudio.volume = 0;
+
+      bgmAudio.addEventListener('loadedmetadata', restoreBgmTime);
+      bgmAudio.addEventListener('canplay', function () {
+        bgmAvailable = true;
+      });
+      bgmAudio.addEventListener('canplaythrough', function () {
+        bgmAvailable = true;
+      });
+      bgmAudio.addEventListener('error', function () {
+        bgmAvailable = false;
+      });
+      bgmAudio.addEventListener('timeupdate', function () {
+        const now = Date.now();
+        if (now - lastSavedAt >= 1000) {
+          lastSavedAt = now;
+          saveBgmTime();
+        }
+      });
+      // Nhạc nền chạy liên tục và không thể tắt khi người dùng đang xem trang
+      bgmAudio.addEventListener('pause', function () {
+        if (bgmStarted && !document.hidden && !bgmAudio.ended) {
+          const p = bgmAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {});
+          }
+        }
+      });
+    }
+
+    function duckBgm(speaking, durationMs) {
+      if (!bgmAudio || (!bgmAvailable && !bgmStarted)) return;
+      fadeBgmTo(speaking ? volumeDuck : volumeIdle, durationMs);
+    }
+
+    function ensureBgmStarted() {
+      if (!bgmAudio || bgmStarted || bgmStarting) return;
+      bgmStarting = true;
+      const playPromise = bgmAudio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(function () {
+            bgmAvailable = true;
+            bgmStarted = true;
+            bgmStarting = false;
+            duckBgm(voiceEnabled && isSpeaking, 900);
+          })
+          .catch(function () {
+            bgmStarting = false;
+            // Trình duyệt chưa cho autoplay; giữ chờ cử chỉ đầu tiên.
+          });
+      } else {
+        bgmAvailable = true;
+        bgmStarted = true;
+        bgmStarting = false;
+        duckBgm(voiceEnabled && isSpeaking, 900);
+      }
+    }
+
+    function bindFirstGestureBgm() {
+      const gestureEvents = ['pointerdown', 'click', 'touchstart', 'keydown'];
+      function onGesture() {
+        ensureBgmStarted();
+        if (bgmStarted) {
+          gestureEvents.forEach(function (evt) {
+            document.removeEventListener(evt, onGesture);
+          });
+        }
+      }
+      gestureEvents.forEach(function (evt) {
+        document.addEventListener(evt, onGesture, { passive: true });
+      });
+    }
+
+    global.addEventListener('pagehide', saveBgmTime);
+    global.addEventListener('beforeunload', saveBgmTime);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && bgmStarted && bgmAudio && bgmAudio.paused) {
+        const p = bgmAudio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {});
+        }
+      }
+    });
+
+    setupBgm();
+    bindFirstGestureBgm();
+    ensureBgmStarted();
+
+    const voiceBtn = document.getElementById('voice-toggle-btn');
+    const articleRoot = document.querySelector('[data-narration-root]');
+    if (!voiceBtn || !articleRoot) {
+      global.HeritageAudio = {
+        getState: function () {
+          return {
+            enabled: false,
+            isSpeaking: false,
+            activeMode: null,
+            currentKey: null,
+            currentSrc: '',
+            anchorsCount: 0,
+            prefetchedKeys: [],
+            bgmPaused: bgmAudio ? bgmAudio.paused : true,
+            bgmVolume: bgmAudio ? bgmAudio.volume : 0
+          };
+        }
+      };
+      return;
+    }
+
+    const topicId = document.body.dataset.topicId || '';
+    const DEBOUNCE_MS = 180;
+    const FADE_OUT_MS = 160;
+
     let currentAnchorKey = null;
     let currentSrc = '';
     let activeMode = null; // 'mp3' | 'speech' | null
@@ -114,54 +284,6 @@
         const rect = anchor.heading.getBoundingClientRect();
         anchor.prevMid = (rect.top + rect.bottom) * 0.5;
       });
-    }
-
-    function setupBgm() {
-      if (!bgmSrc) return;
-      bgmAudio = new Audio(bgmSrc);
-      bgmAudio.loop = true;
-      bgmAudio.preload = 'none';
-      bgmAudio.volume = volumeIdle;
-
-      bgmAudio.addEventListener('canplaythrough', function () {
-        bgmAvailable = true;
-      });
-      bgmAudio.addEventListener('error', function () {
-        bgmAvailable = false;
-      });
-    }
-
-    function duckBgm(speaking) {
-      if (!bgmAudio || !bgmAvailable) return;
-      bgmAudio.volume = speaking ? volumeDuck : volumeIdle;
-    }
-
-    function ensureBgmStarted() {
-      if (!bgmAudio || bgmStarted) return;
-      const playPromise = bgmAudio.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(function () {
-            bgmAvailable = true;
-            bgmStarted = true;
-            duckBgm(isSpeaking);
-          })
-          .catch(function () {
-            // Chưa có file mp3 hoặc trình duyệt chưa cho autoplay; giữ im lặng không báo lỗi.
-          });
-      }
-    }
-
-    function bindFirstGestureBgm() {
-      function onGesture() {
-        ensureBgmStarted();
-        if (bgmStarted) {
-          document.removeEventListener('pointerdown', onGesture);
-          document.removeEventListener('keydown', onGesture);
-        }
-      }
-      document.addEventListener('pointerdown', onGesture, { passive: true });
-      document.addEventListener('keydown', onGesture, { passive: true });
     }
 
     function clearNarratingNodes() {
@@ -577,8 +699,6 @@
     collectAnchors();
     refreshAnchorMidpoints();
     loadFallbackScripts();
-    setupBgm();
-    bindFirstGestureBgm();
     syncButtonUi();
   }
 

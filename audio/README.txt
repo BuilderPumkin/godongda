@@ -1,7 +1,11 @@
 THƯ MỤC ÂM THANH — DI TÍCH QUỐC GIA ĐẶC BIỆT GÒ ĐỐNG ĐA
 
-1. Nhạc nền chính (dùng chung cho 4 trang chuyên đề):
+1. Nhạc nền chính thức (phát liên tục trên toàn bộ website):
    - bgm-heritage.mp3
+   - Tác phẩm: "Eastern Thought" — Kevin MacLeod (incompetech.com)
+   - Nguồn phát hành: https://youtu.be/VUVXRMD5MmI
+   - Tải miễn phí chính thức: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eastern%20Thought.mp3
+   - Giấy phép: Creative Commons: By Attribution 4.0 License (http://creativecommons.org/licenses/by/4.0/)
 
 2. Thuyết minh từng mục theo dây cảm ứng vô hình (sinh tự động bởi VieNeu-TTS v3 Turbo):
    - go-dong-da/audio/sections/<topicId>/00-intro.mp3
