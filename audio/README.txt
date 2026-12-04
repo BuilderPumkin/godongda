@@ -1,14 +1,19 @@
 THƯ MỤC ÂM THANH — DI TÍCH QUỐC GIA ĐẶC BIỆT GÒ ĐỐNG ĐA
 
-Đặt các tệp .mp3 vào đúng thư mục này (go-dong-da/audio/) để hệ thống tự động nhận diện và phát:
-
 1. Nhạc nền chính (dùng chung cho 4 trang chuyên đề):
    - bgm-heritage.mp3
 
-2. Giọng đọc AI chính cho từng trang chuyên đề (nếu chưa có file .mp3, hệ thống tự động đọc bằng Web Speech API tiếng Việt):
-   - voice-chien-thuat-1789.mp3
-   - voice-kien-truc-hien-vat.mp3
-   - voice-van-hoc-su-lieu.mp3
-   - voice-le-hoi-bao-ton.mp3
+2. Thuyết minh từng mục theo dây cảm ứng vô hình (sinh tự động bởi VieNeu-TTS v3 Turbo):
+   - go-dong-da/audio/sections/<topicId>/00-intro.mp3
+   - go-dong-da/audio/sections/<topicId>/01.mp3
+   - go-dong-da/audio/sections/<topicId>/02.mp3
+   - go-dong-da/audio/sections/<topicId>/03.mp3
+   - go-dong-da/audio/sections/<topicId>/04.mp3
 
-Lưu ý: Nếu muốn đổi tên file hoặc đường dẫn, chỉ cần chỉnh sửa trong file go-dong-da/js/media-config.js.
+   Khi muốn đổi giọng hoặc clone giọng mới từ file ghi âm mẫu:
+   Chạy trong thư mục tools/VieNeu-TTS:
+     uv run python generate_godongda_audio.py --voice "<Tên giọng>" --overwrite
+   hoặc:
+     uv run python generate_godongda_audio.py --ref-audio "<đường dẫn mẫu .wav>" --overwrite
+
+3. Kịch bản gốc nằm tại go-dong-da/data/narration-scripts.json; cấu hình phát tại go-dong-da/js/media-config.js.

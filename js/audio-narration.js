@@ -1,7 +1,9 @@
 /**
- * HeritageAudio — Quản lý Nhạc nền (BGM) & Giọng đọc AI (.mp3 ưu tiên + dự phòng Web Speech API vi-VN).
+ * HeritageAudio — Quản lý Nhạc nền (BGM) & Thuyết minh Tự động theo Cuộn (T1 + V1).
  * Quy tắc:
- * - Nhấn nút giọng đọc CHỈ bật/tắt giọng đọc, KHÔNG bao giờ tắt nhạc nền.
+ * - T1: Dây cảm ứng vô hình ở giữa màn hình (50vh) kích hoạt theo cả 2 chiều cuộn mỗi khi tiêu đề mục khác đi qua; không lặp lại nếu vẫn ở cùng một mục.
+ * - V1: Giữ dây cảm ứng vô hình hoàn toàn; chỉ gợn sáng nút mốc trục thời gian (.spine-node.is-narrating) đang được đọc.
+ * - Nhấn nút giọng đọc CHỈ bật/tắt chế độ thuyết minh tự động, KHÔNG bao giờ tắt nhạc nền.
  * - Khi giọng đọc phát, nhạc nền tự động giảm âm lượng (ducking) xuống dịu nhẹ và tăng lại khi giọng đọc dừng.
  */
 (function (global) {
@@ -15,22 +17,102 @@
     const topicId = document.body.dataset.topicId || '';
     const config = (global.HERITAGE_MEDIA_CONFIG && global.HERITAGE_MEDIA_CONFIG.audio) || {};
     const bgmSrc = config.bgm || './audio/bgm-heritage.mp3';
-    const voiceSrc = (config.voices && config.voices[topicId]) || '';
+    const sectionBase = config.sectionBase || './audio/sections/';
+    const sectionKeys = Array.isArray(config.sectionKeys) && config.sectionKeys.length
+      ? config.sectionKeys
+      : ['00-intro', '01', '02', '03', '04'];
+    const scriptsUrl = config.scriptsUrl || './data/narration-scripts.json';
     const volumeIdle = typeof config.volumeIdle === 'number' ? config.volumeIdle : 0.28;
     const volumeDuck = typeof config.volumeDuck === 'number' ? config.volumeDuck : 0.11;
     const allowSpeechFallback = config.speechFallback !== false;
 
+    const DEBOUNCE_MS = 180;
+    const FADE_OUT_MS = 160;
+
     let bgmAudio = null;
     let bgmAvailable = false;
     let bgmStarted = false;
-    let voiceAudio = null;
-    let voiceMp3Checked = false;
-    let voiceMp3Available = false;
+
+    let voiceEnabled = false;
     let isSpeaking = false;
+    let currentAnchorKey = null;
+    let currentSrc = '';
     let activeMode = null; // 'mp3' | 'speech' | null
-    let speechChunks = [];
-    let speechIndex = 0;
+    let debounceTimer = null;
+    let fadeTimer = null;
+    let playToken = 0;
     let speechSessionId = 0;
+
+    let anchors = [];
+    let fallbackScripts = null;
+
+    // Dùng một HTMLAudioElement duy nhất được mở khóa ngay khi người dùng nhấn .voice-fab
+    // để đảm bảo các trình duyệt di động (iOS Safari/Chrome) luôn cho phép phát khi cuộn.
+    const voicePlayer = new Audio();
+    voicePlayer.preload = 'auto';
+
+    function loadFallbackScripts() {
+      if (!scriptsUrl || typeof global.fetch !== 'function') return;
+      global.fetch(scriptsUrl)
+        .then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.topics && data.topics[topicId]) {
+            fallbackScripts = data.topics[topicId];
+          }
+        })
+        .catch(function () {
+          // Mở qua file:// có thể không fetch được JSON; sẽ dùng text DOM trực tiếp nếu cần fallback.
+        });
+    }
+
+    function collectAnchors() {
+      const list = [];
+      const heroTitle = articleRoot.querySelector('.article-hero__title');
+      if (heroTitle) {
+        const introKey = sectionKeys[0] || '00-intro';
+        list.push({
+          key: introKey,
+          heading: heroTitle,
+          container: articleRoot.querySelector('.article-hero') || heroTitle.parentElement,
+          node: null,
+          src: sectionBase + topicId + '/' + introKey + '.mp3',
+          prevMid: null
+        });
+      }
+
+      const sections = articleRoot.querySelectorAll('.article-section');
+      sections.forEach(function (sec, idx) {
+        const h2 = sec.querySelector('h2');
+        if (!h2) return;
+        const key = sectionKeys[idx + 1] || ('0' + (idx + 1));
+        const step = sec.closest('.spine-step');
+        const node = step ? step.querySelector('.spine-node') : null;
+        list.push({
+          key: key,
+          heading: h2,
+          container: sec,
+          node: node,
+          src: sectionBase + topicId + '/' + key + '.mp3',
+          prevMid: null
+        });
+      });
+
+      anchors = list;
+    }
+
+    function refreshAnchorMidpoints() {
+      anchors.forEach(function (anchor) {
+        if (!anchor.node && anchor.container) {
+          const step = anchor.container.closest('.spine-step');
+          if (step) anchor.node = step.querySelector('.spine-node');
+        }
+        const rect = anchor.heading.getBoundingClientRect();
+        anchor.prevMid = (rect.top + rect.bottom) * 0.5;
+      });
+    }
 
     function setupBgm() {
       if (!bgmSrc) return;
@@ -68,7 +150,6 @@
       }
     }
 
-    // Kích hoạt nhạc nền ở tương tác đầu tiên của người dùng (nếu đã đặt file bgm-heritage.mp3)
     function bindFirstGestureBgm() {
       function onGesture() {
         ensureBgmStarted();
@@ -81,68 +162,58 @@
       document.addEventListener('keydown', onGesture, { passive: true });
     }
 
-    function updateButtonUi(speaking) {
-      isSpeaking = speaking;
-      voiceBtn.classList.toggle('is-speaking', speaking);
-      voiceBtn.setAttribute('aria-pressed', speaking ? 'true' : 'false');
-      voiceBtn.setAttribute(
-        'aria-label',
-        speaking ? 'Dừng giọng đọc bài viết' : 'Nghe giọng đọc AI'
-      );
-      voiceBtn.title = speaking ? 'Dừng giọng đọc' : 'Nghe giọng đọc AI';
-      duckBgm(speaking);
+    function clearNarratingNodes() {
+      document.querySelectorAll('.spine-node.is-narrating').forEach(function (node) {
+        node.classList.remove('is-narrating');
+      });
     }
 
-    function buildNarrationChunks() {
-      const clone = articleRoot.cloneNode(true);
-      const excludeSelectors = [
-        '.en-ref',
-        '.endnotes',
-        'figcaption',
-        '.kpi-strip',
-        '.svg-divider',
-        '.return-home-wrap',
-        '.topic-pager',
-        'script',
-        'style'
-      ];
-      excludeSelectors.forEach(function (sel) {
-        clone.querySelectorAll(sel).forEach(function (node) {
-          node.remove();
-        });
-      });
+    function setNarratingNode(anchor) {
+      clearNarratingNodes();
+      if (!anchor) return;
+      if (!anchor.node && anchor.container) {
+        const step = anchor.container.closest('.spine-step');
+        if (step) anchor.node = step.querySelector('.spine-node');
+      }
+      if (anchor.node) {
+        anchor.node.classList.add('is-narrating');
+      }
+    }
 
-      const blocks = [];
-      clone.querySelectorAll('h1, h2, h3, p, li, blockquote').forEach(function (node) {
-        const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
-        if (text) {
-          blocks.push(text);
+    function syncButtonUi() {
+      voiceBtn.classList.toggle('is-armed', voiceEnabled);
+      voiceBtn.classList.toggle('is-speaking', voiceEnabled && isSpeaking);
+      voiceBtn.setAttribute('aria-pressed', voiceEnabled ? 'true' : 'false');
+
+      let label = 'Bật thuyết minh tự động khi cuộn';
+      if (voiceEnabled && isSpeaking) {
+        label = 'Tắt thuyết minh tự động (đang phát)';
+      } else if (voiceEnabled) {
+        label = 'Tắt thuyết minh tự động (đang chờ cuộn)';
+      }
+      voiceBtn.setAttribute('aria-label', label);
+      voiceBtn.title = label;
+      duckBgm(voiceEnabled && isSpeaking);
+    }
+
+    function getCleanSectionText(anchor) {
+      if (fallbackScripts && fallbackScripts[anchor.key] && fallbackScripts[anchor.key].script) {
+        return fallbackScripts[anchor.key].script;
+      }
+      const parts = [];
+      const titleText = (anchor.heading.textContent || '').replace(/\s+/g, ' ').trim();
+      if (titleText) parts.push(titleText);
+
+      if (anchor.container) {
+        const firstPara = anchor.container.querySelector('p:not(.article-hero__kicker)');
+        if (firstPara) {
+          const clone = firstPara.cloneNode(true);
+          clone.querySelectorAll('.en-ref').forEach(function (el) { el.remove(); });
+          const pText = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+          if (pText) parts.push(pText);
         }
-      });
-
-      // Chia nhỏ câu <= 220 ký tự để tránh lỗi ngắt quãng của Web Speech API trên Chrome
-      const chunks = [];
-      blocks.forEach(function (block) {
-        if (block.length <= 220) {
-          chunks.push(block);
-          return;
-        }
-        const sentences = block.match(/[^.!?;:]+[.!?;:]*/g) || [block];
-        let buffer = '';
-        sentences.forEach(function (sentence) {
-          const part = sentence.trim();
-          if (!part) return;
-          if ((buffer + ' ' + part).trim().length <= 220) {
-            buffer = (buffer + ' ' + part).trim();
-          } else {
-            if (buffer) chunks.push(buffer);
-            buffer = part;
-          }
-        });
-        if (buffer) chunks.push(buffer);
-      });
-
-      return chunks;
+      }
+      return parts.join('. ');
     }
 
     function pickVietnameseVoice() {
@@ -163,153 +234,309 @@
       );
     }
 
-    function stopVoiceOnly() {
+    function cancelSpeechFallback() {
       speechSessionId += 1;
-      if (activeMode === 'mp3' && voiceAudio) {
-        voiceAudio.pause();
-      }
       if (global.speechSynthesis) {
         global.speechSynthesis.cancel();
       }
+    }
+
+    function fadeOutCurrentAudio(callback) {
+      global.clearTimeout(fadeTimer);
+      fadeTimer = null;
+
+      if (voicePlayer.paused) {
+        if (typeof callback === 'function') callback();
+        return;
+      }
+
+      const startVol = voicePlayer.volume;
+      const steps = 6;
+      const stepMs = Math.max(16, Math.round(FADE_OUT_MS / steps));
+      let step = 0;
+
+      function tick() {
+        step += 1;
+        const ratio = Math.max(0, 1 - step / steps);
+        try {
+          voicePlayer.volume = startVol * ratio;
+        } catch (e) {
+          // Bỏ qua nếu trình duyệt khóa thay đổi âm lượng
+        }
+        if (step >= steps) {
+          voicePlayer.pause();
+          voicePlayer.volume = 1;
+          if (typeof callback === 'function') callback();
+        } else {
+          fadeTimer = global.setTimeout(tick, stepMs);
+        }
+      }
+
+      tick();
+    }
+
+    function stopVoiceOnly() {
+      playToken += 1;
+      global.clearTimeout(debounceTimer);
+      debounceTimer = null;
+      global.clearTimeout(fadeTimer);
+      fadeTimer = null;
+
+      cancelSpeechFallback();
+      voicePlayer.pause();
+      voicePlayer.volume = 1;
+
       activeMode = null;
-      updateButtonUi(false);
+      isSpeaking = false;
+      currentAnchorKey = null;
+      currentSrc = '';
+      clearNarratingNodes();
+      syncButtonUi();
     }
 
-    function startSpeechFallback() {
+    function startSpeechFallbackForAnchor(anchor, token) {
+      if (!voiceEnabled || token !== playToken) return;
       if (!allowSpeechFallback || !global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') {
-        updateButtonUi(false);
+        isSpeaking = false;
+        activeMode = null;
+        clearNarratingNodes();
+        syncButtonUi();
         return;
       }
 
-      global.speechSynthesis.cancel();
-      speechChunks = buildNarrationChunks();
-      if (!speechChunks.length) {
-        updateButtonUi(false);
+      const text = getCleanSectionText(anchor);
+      if (!text) {
+        isSpeaking = false;
+        activeMode = null;
+        clearNarratingNodes();
+        syncButtonUi();
         return;
       }
 
-      activeMode = 'speech';
-      speechIndex = 0;
+      cancelSpeechFallback();
       const mySession = ++speechSessionId;
+      activeMode = 'speech';
+      currentAnchorKey = anchor.key;
+      currentSrc = '';
+      isSpeaking = true;
+      setNarratingNode(anchor);
+      syncButtonUi();
+
       const viVoice = pickVietnameseVoice();
-      let startFallbackTimer = null;
-
-      function speakNext() {
-        if (mySession !== speechSessionId) return;
-        if (speechIndex >= speechChunks.length) {
-          global.clearTimeout(startFallbackTimer);
-          activeMode = null;
-          updateButtonUi(false);
-          return;
-        }
-
-        const utter = new global.SpeechSynthesisUtterance(speechChunks[speechIndex]);
-        utter.lang = 'vi-VN';
-        utter.rate = 0.98;
-        utter.pitch = 1;
-        if (viVoice) {
-          utter.voice = viVoice;
-        }
-
-        utter.onstart = function () {
-          if (mySession !== speechSessionId) return;
-          global.clearTimeout(startFallbackTimer);
-          if (!isSpeaking) {
-            updateButtonUi(true);
-          }
-        };
-
-        utter.onend = function () {
-          if (mySession !== speechSessionId) return;
-          speechIndex += 1;
-          speakNext();
-        };
-
-        utter.onerror = function () {
-          if (mySession !== speechSessionId) return;
-          global.clearTimeout(startFallbackTimer);
-          activeMode = null;
-          updateButtonUi(false);
-        };
-
-        if (speechIndex === 0 && !isSpeaking) {
-          startFallbackTimer = global.setTimeout(function () {
-            if (mySession === speechSessionId && global.speechSynthesis.speaking && !isSpeaking) {
-              updateButtonUi(true);
-            }
-          }, 250);
-        }
-
-        global.speechSynthesis.speak(utter);
+      const utter = new global.SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.98;
+      utter.pitch = 1;
+      if (viVoice) {
+        utter.voice = viVoice;
       }
 
-      speakNext();
+      utter.onend = function () {
+        if (mySession !== speechSessionId || token !== playToken) return;
+        activeMode = null;
+        isSpeaking = false;
+        clearNarratingNodes();
+        syncButtonUi();
+      };
+
+      utter.onerror = function () {
+        if (mySession !== speechSessionId || token !== playToken) return;
+        activeMode = null;
+        isSpeaking = false;
+        clearNarratingNodes();
+        syncButtonUi();
+      };
+
+      global.speechSynthesis.speak(utter);
     }
 
-    function tryPlayMp3Voice() {
-      if (!voiceSrc) {
-        startSpeechFallback();
-        return;
-      }
+    voicePlayer.addEventListener('ended', function () {
+      if (activeMode !== 'mp3') return;
+      activeMode = null;
+      isSpeaking = false;
+      clearNarratingNodes();
+      syncButtonUi();
+    });
 
-      if (voiceMp3Checked && !voiceMp3Available) {
-        startSpeechFallback();
-        return;
+    voicePlayer.addEventListener('error', function () {
+      if (!voiceEnabled || activeMode !== 'mp3' || !voicePlayer.error) return;
+      const activeAnchor = anchors.find(function (a) { return a.key === currentAnchorKey; });
+      if (activeAnchor) {
+        startSpeechFallbackForAnchor(activeAnchor, playToken);
       }
+    });
 
-      if (!voiceAudio) {
-        voiceAudio = new Audio(voiceSrc);
-        voiceAudio.preload = 'auto';
-        voiceAudio.addEventListener('ended', function () {
-          activeMode = null;
-          updateButtonUi(false);
-        });
-      }
+    function playAnchor(anchor) {
+      if (!voiceEnabled || !anchor) return;
+      const myToken = ++playToken;
+      currentAnchorKey = anchor.key;
 
-      const playPromise = voiceAudio.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(function () {
-            voiceMp3Checked = true;
-            voiceMp3Available = true;
-            activeMode = 'mp3';
-            updateButtonUi(true);
-          })
-          .catch(function () {
-            voiceMp3Checked = true;
-            voiceMp3Available = false;
-            startSpeechFallback();
-          });
-      } else {
+      cancelSpeechFallback();
+
+      fadeOutCurrentAudio(function () {
+        if (!voiceEnabled || myToken !== playToken) return;
+
+        currentSrc = anchor.src;
+        voicePlayer.src = anchor.src;
+        try {
+          voicePlayer.currentTime = 0;
+        } catch (e) {
+          // Bỏ qua trước khi metadata sẵn sàng
+        }
+        voicePlayer.volume = 1;
         activeMode = 'mp3';
-        updateButtonUi(true);
-      }
+        isSpeaking = true;
+        setNarratingNode(anchor);
+        syncButtonUi();
+
+        const playPromise = voicePlayer.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(function () {
+              if (!voiceEnabled || myToken !== playToken) {
+                voicePlayer.pause();
+                return;
+              }
+              activeMode = 'mp3';
+              isSpeaking = true;
+              setNarratingNode(anchor);
+              syncButtonUi();
+            })
+            .catch(function (err) {
+              if (!voiceEnabled || myToken !== playToken) return;
+              // AbortError xảy ra khi chuyển bài nhanh — không fallback
+              if (err && err.name === 'AbortError') return;
+              startSpeechFallbackForAnchor(anchor, myToken);
+            });
+        }
+      });
+    }
+
+    function findInitialAnchor() {
+      if (!anchors.length) collectAnchors();
+      if (!anchors.length) return null;
+
+      const vh = global.innerHeight || document.documentElement.clientHeight || 800;
+      const midY = vh * 0.5;
+      let candidate = anchors[0];
+      let bestAboveDist = Infinity;
+      let fallbackNearest = anchors[0];
+      let bestAbsDist = Infinity;
+
+      anchors.forEach(function (anchor) {
+        const rect = anchor.heading.getBoundingClientRect();
+        const currMid = (rect.top + rect.bottom) * 0.5;
+        const absDist = Math.abs(currMid - midY);
+        if (absDist < bestAbsDist) {
+          bestAbsDist = absDist;
+          fallbackNearest = anchor;
+        }
+        if (currMid <= midY + 48) {
+          const dist = Math.abs(midY - currMid);
+          if (dist <= bestAboveDist) {
+            bestAboveDist = dist;
+            candidate = anchor;
+          }
+        }
+      });
+
+      return bestAboveDist < Infinity ? candidate : fallbackNearest;
+    }
+
+    // Dây cảm ứng vô hình tại 50vh (T1: bắt giao cắt cả chiều cuộn xuống lẫn cuộn lên)
+    function onScrollTripwire() {
+      if (!anchors.length) collectAnchors();
+      if (!anchors.length) return;
+
+      const vh = global.innerHeight || document.documentElement.clientHeight || 800;
+      const midY = vh * 0.5;
+      const crossed = [];
+
+      anchors.forEach(function (anchor) {
+        const rect = anchor.heading.getBoundingClientRect();
+        const currMid = (rect.top + rect.bottom) * 0.5;
+
+        if (voiceEnabled && anchor.prevMid !== null) {
+          const crossedDown = anchor.prevMid > midY && currMid <= midY;
+          const crossedUp = anchor.prevMid < midY && currMid >= midY;
+          if (crossedDown || crossedUp) {
+            crossed.push({
+              anchor: anchor,
+              dist: Math.abs(currMid - midY)
+            });
+          }
+        }
+
+        anchor.prevMid = currMid;
+      });
+
+      if (!voiceEnabled || !crossed.length) return;
+
+      crossed.sort(function (a, b) {
+        return a.dist - b.dist;
+      });
+      const winner = crossed[0].anchor;
+      if (winner.key === currentAnchorKey) return;
+
+      global.clearTimeout(debounceTimer);
+      debounceTimer = global.setTimeout(function () {
+        if (!voiceEnabled || winner.key === currentAnchorKey) return;
+        playAnchor(winner);
+      }, DEBOUNCE_MS);
     }
 
     voiceBtn.addEventListener('click', function () {
       ensureBgmStarted();
-      if (isSpeaking) {
+      if (voiceEnabled) {
+        voiceEnabled = false;
         stopVoiceOnly();
       } else {
-        tryPlayMp3Voice();
+        voiceEnabled = true;
+        if (!anchors.length) collectAnchors();
+        refreshAnchorMidpoints();
+        syncButtonUi();
+        const initial = findInitialAnchor();
+        if (initial) {
+          playAnchor(initial);
+        }
       }
     });
 
+    global.addEventListener('scroll', onScrollTripwire, { passive: true });
+    global.addEventListener('resize', function () {
+      if (anchors.length) refreshAnchorMidpoints();
+    }, { passive: true });
+
     if (global.speechSynthesis && typeof global.speechSynthesis.addEventListener === 'function') {
       global.speechSynthesis.addEventListener('voiceschanged', function () {
-        // Nạp sẵn danh sách giọng đọc khi trình duyệt sẵn sàng
         pickVietnameseVoice();
       });
     }
 
     global.addEventListener('beforeunload', function () {
-      if (global.speechSynthesis) {
-        global.speechSynthesis.cancel();
-      }
+      cancelSpeechFallback();
     });
 
+    global.HeritageAudio = {
+      getState: function () {
+        return {
+          enabled: voiceEnabled,
+          isSpeaking: isSpeaking,
+          activeMode: activeMode,
+          currentKey: currentAnchorKey,
+          currentSrc: voicePlayer.src || currentSrc || '',
+          anchorsCount: anchors.length,
+          bgmPaused: bgmAudio ? bgmAudio.paused : true
+        };
+      }
+    };
+
+    collectAnchors();
+    refreshAnchorMidpoints();
+    loadFallbackScripts();
     setupBgm();
     bindFirstGestureBgm();
+    syncButtonUi();
   }
 
   if (document.readyState === 'loading') {

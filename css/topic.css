@@ -595,11 +595,33 @@
   display: none;
 }
 
+.voice-fab.is-armed {
+  border-color: var(--accent-bronze);
+  color: var(--accent-bronze);
+  box-shadow: 0 0 0 3px rgba(207, 167, 110, 0.22), 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+.voice-fab.is-armed::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-bronze);
+  box-shadow: 0 0 6px rgba(207, 167, 110, 0.85);
+}
+
 .voice-fab.is-speaking {
   background: var(--cinnabar-fill);
   border-color: var(--accent-bronze);
   color: var(--ink-primary);
   box-shadow: 0 0 0 4px rgba(207, 167, 110, 0.18), 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.voice-fab.is-speaking::after {
+  display: none;
 }
 
 .voice-fab.is-speaking .voice-fab__icon-idle {
@@ -910,6 +932,32 @@
   color: var(--ink-primary);
   transform: scale(1.1);
   box-shadow: 0 0 0 6px var(--surface-dp0), 0 0 0 11px rgba(207, 167, 110, 0.16);
+}
+
+.spine-node.is-narrating {
+  border-color: #EED09D;
+  box-shadow: 0 0 0 6px var(--surface-dp0), 0 0 0 12px rgba(207, 167, 110, 0.26), 0 0 22px rgba(207, 167, 110, 0.42);
+}
+
+.spine-node.is-narrating::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(238, 208, 157, 0.72);
+  pointer-events: none;
+  animation: spineNarrateRipple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes spineNarrateRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
 }
 
 .spine-card-col {

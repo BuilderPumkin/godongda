@@ -15,6 +15,9 @@
       volumeIdle: 0.28,
       volumeDuck: 0.11,
       speechFallback: true,
+      sectionBase: './audio/sections/',
+      sectionKeys: ['00-intro', '01', '02', '03', '04'],
+      scriptsUrl: './data/narration-scripts.json',
       voices: {
         'chien-thuat-1789': './audio/voice-chien-thuat-1789.mp3',
         'kien-truc-hien-vat': './audio/voice-kien-truc-hien-vat.mp3',
