@@ -44,6 +44,8 @@
     let speechSessionId = 0;
 
     let anchors = [];
+    const prefetchedKeys = Object.create(null);
+    let prefetchTimer = null;
     let fallbackScripts = null;
 
     // Dùng một HTMLAudioElement duy nhất được mở khóa ngay khi người dùng nhấn .voice-fab
@@ -163,8 +165,8 @@
     }
 
     function clearNarratingNodes() {
-      document.querySelectorAll('.spine-node.is-narrating').forEach(function (node) {
-        node.classList.remove('is-narrating');
+      document.querySelectorAll('.spine-node.is-narrating, .spine-step.is-narrating').forEach(function (el) {
+        el.classList.remove('is-narrating');
       });
     }
 
@@ -177,6 +179,12 @@
       }
       if (anchor.node) {
         anchor.node.classList.add('is-narrating');
+      }
+      if (anchor.container) {
+        const stepEl = anchor.container.closest('.spine-step');
+        if (stepEl) {
+          stepEl.classList.add('is-narrating');
+        }
       }
     }
 
@@ -275,10 +283,40 @@
       tick();
     }
 
+    function scheduleNextPrefetch(currentIndex) {
+      global.clearTimeout(prefetchTimer);
+      prefetchTimer = null;
+      if (!voiceEnabled || currentIndex < 0) return;
+      if (global.location && global.location.protocol === 'file:') return;
+
+      const conn = global.navigator && global.navigator.connection;
+      if (conn && conn.saveData) return;
+
+      const nextAnchor = anchors[currentIndex + 1];
+      if (!nextAnchor || !nextAnchor.src || prefetchedKeys[nextAnchor.key]) return;
+      if (typeof global.fetch !== 'function') return;
+
+      prefetchTimer = global.setTimeout(function () {
+        prefetchTimer = null;
+        if (!voiceEnabled || prefetchedKeys[nextAnchor.key]) return;
+        global.fetch(nextAnchor.src, { cache: 'force-cache' })
+          .then(function (res) {
+            if (res && res.ok) {
+              prefetchedKeys[nextAnchor.key] = true;
+            }
+          })
+          .catch(function () {
+            // Bỏ qua lặng lẽ nếu mạng gián đoạn; clip sẽ được tải khi người dùng tới mục đó.
+          });
+      }, 600);
+    }
+
     function stopVoiceOnly() {
       playToken += 1;
       global.clearTimeout(debounceTimer);
       debounceTimer = null;
+      global.clearTimeout(prefetchTimer);
+      prefetchTimer = null;
       global.clearTimeout(fadeTimer);
       fadeTimer = null;
 
@@ -370,6 +408,7 @@
       if (!voiceEnabled || !anchor) return;
       const myToken = ++playToken;
       currentAnchorKey = anchor.key;
+      const anchorIndex = anchors.indexOf(anchor);
 
       cancelSpeechFallback();
 
@@ -401,6 +440,7 @@
               isSpeaking = true;
               setNarratingNode(anchor);
               syncButtonUi();
+              scheduleNextPrefetch(anchorIndex);
             })
             .catch(function (err) {
               if (!voiceEnabled || myToken !== playToken) return;
@@ -408,6 +448,8 @@
               if (err && err.name === 'AbortError') return;
               startSpeechFallbackForAnchor(anchor, myToken);
             });
+        } else {
+          scheduleNextPrefetch(anchorIndex);
         }
       });
     }
@@ -526,6 +568,7 @@
           currentKey: currentAnchorKey,
           currentSrc: voicePlayer.src || currentSrc || '',
           anchorsCount: anchors.length,
+          prefetchedKeys: Object.keys(prefetchedKeys),
           bgmPaused: bgmAudio ? bgmAudio.paused : true
         };
       }

@@ -284,8 +284,8 @@
       const fontSize = parseFloat(cs.fontSize) || 16;
       const parsedLh = parseFloat(cs.lineHeight);
       const lineHeight = Number.isFinite(parsedLh) ? parsedLh : fontSize * 1.65;
-      const zoneHeight = lineHeight * 1.5;
-      const travelY = Math.max(10, Math.round(lineHeight * 0.48));
+      const zoneHeight = lineHeight * 2.5;
+      const travelY = Math.max(12, Math.round(lineHeight * 0.56));
 
       let currentGroup = null;
       tokens.forEach(function (tok) {
@@ -319,6 +319,12 @@
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       const baseTop = line.anchor.getBoundingClientRect().top - line.currentY;
+      if (baseTop > vh + 140 && line.lastP === 0) {
+        continue;
+      }
+      if (baseTop < -line.zoneHeight - 140 && line.lastP === 1) {
+        continue;
+      }
       const raw = (vh - baseTop) / line.zoneHeight;
       const clamped = raw <= 0 ? 0 : raw >= 1 ? 1 : raw;
       const eased = clamped * clamped * (3 - 2 * clamped);
@@ -343,7 +349,8 @@
   }
 
   function scheduleLineUpdate() {
-    updateLinesOnScroll();
+    if (lineRevealState.rafId !== null) return;
+    lineRevealState.rafId = global.requestAnimationFrame(updateLinesOnScroll);
   }
 
   function initLineScrollReveal() {
@@ -432,6 +439,7 @@
     sections.forEach(function (sec, idx) {
       const step = document.createElement('div');
       step.className = 'spine-step ' + (idx % 2 === 0 ? 'spine-step--left' : 'spine-step--right');
+      step.dataset.stepIndex = String(idx + 1);
 
       const nodeCol = document.createElement('div');
       nodeCol.className = 'spine-node-col';
