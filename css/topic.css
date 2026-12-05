@@ -235,6 +235,7 @@
 }
 
 @media (max-width: 640px) {
+
   .figure-grid--2,
   .figure-grid--3 {
     grid-template-columns: minmax(0, 1fr);
@@ -494,6 +495,7 @@
   0% {
     background-color: rgba(207, 167, 110, 0.28);
   }
+
   100% {
     background-color: transparent;
   }
@@ -650,6 +652,7 @@
   0% {
     transform: scaleY(0.45);
   }
+
   100% {
     transform: scaleY(1.1);
   }
@@ -954,6 +957,7 @@
     transform: scale(0.95);
     opacity: 0.85;
   }
+
   100% {
     transform: scale(1.75);
     opacity: 0;
@@ -1179,13 +1183,11 @@
 
 /* ---------- Luxury Editorial Keyword Highlights ---------- */
 .kw {
-  background: linear-gradient(
-    180deg,
-    transparent 56%,
-    rgba(207, 167, 110, 0.22) 56%,
-    rgba(207, 167, 110, 0.22) 96%,
-    transparent 96%
-  );
+  background: linear-gradient(180deg,
+      transparent 56%,
+      rgba(207, 167, 110, 0.22) 56%,
+      rgba(207, 167, 110, 0.22) 96%,
+      transparent 96%);
   color: #EED09D;
   font-weight: 500;
   padding: 0 3px;
@@ -1195,13 +1197,11 @@
 }
 
 .kw--crimson {
-  background: linear-gradient(
-    180deg,
-    transparent 56%,
-    rgba(200, 90, 74, 0.28) 56%,
-    rgba(200, 90, 74, 0.28) 96%,
-    transparent 96%
-  );
+  background: linear-gradient(180deg,
+      transparent 56%,
+      rgba(200, 90, 74, 0.28) 56%,
+      rgba(200, 90, 74, 0.28) 96%,
+      transparent 96%);
   color: #F4C4BC;
   font-weight: 500;
   padding: 0 3px;
@@ -1395,6 +1395,7 @@
     transform: scale(0.85);
     opacity: 0.78;
   }
+
   100% {
     transform: scale(1.95);
     opacity: 0;
